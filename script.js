@@ -27,7 +27,7 @@ const translations = {
     en: "A place to learn and share French, simply and without taking ourselves too seriously."
   },
 
-  track1_title: { fr: "Fondations A1", en: "A1 Foundation" },
+  track1_title: { fr: "Fondations", en: "Foundation" },
   track1_desc: { fr: "Sons, salutations, présentations, questions simples et stratégies pour communiquer.", en: "Sounds, greetings, introductions, simple questions, and communication repair." },
   track1_progress: { fr: "5 / 5 leçons disponibles", en: "5 / 5 lessons available" },
 
