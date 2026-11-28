@@ -1820,3 +1820,21 @@ body{background:var(--mag-paper)}
   .speaking-art--video{min-height:0;max-width:none}
   .speaking-art-video{width:100%;height:100%;object-fit:contain}
 }
+
+
+/* French Nuggets page: deep green background with high-contrast text. */
+.section--bulletin:has(.french-nuggets-list){
+  background:#244d3e;
+  color:#fffaf0;
+  border-top-color:rgba(221,192,126,.28);
+  border-bottom-color:rgba(221,192,126,.28);
+}
+.section--bulletin:has(.french-nuggets-list) .section-title{color:#fffaf0}
+.section--bulletin:has(.french-nuggets-list) .section-lede{color:#e5eadf}
+.section--bulletin:has(.french-nuggets-list) .eyebrow{color:#dfc47f}
+.section--bulletin:has(.french-nuggets-list) .french-nuggets-link{
+  color:#fffaf0;border-color:#dfc47f
+}
+.section--bulletin:has(.french-nuggets-list) .french-nugget-entry{
+  background:#fffaf0;color:#2b2320;border-color:rgba(255,255,255,.45)
+}
