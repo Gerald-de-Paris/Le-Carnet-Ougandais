@@ -124,16 +124,14 @@
         <p class="hero-byline"><span data-fr="Un carnet signé" data-en="A notebook by">Un carnet signé</span> <strong>Gérald de Paris</strong></p>
       </div>
       <figure class="hero-art">
-        <div class="hero-art-frame hero-video-frame">
-          <video id="homepageFeaturedVideo" class="homepage-featured-video" controls playsinline preload="metadata" poster="/images/culture-1.jpg" aria-label="Prendre la Parole — featured French speaking video">
-            <source src="https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873233/prendre-la-parole-vol-i.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-          </video>
-          <span class="hero-art-index">PRENDRE LA PAROLE · VIDÉO</span>
+        <div class="hero-art-frame">
+          <img src="/images/culture-1.jpg" alt="Uganda seen through the Culture Notebook" fetchpriority="high">
+          <span class="hero-art-index">KAMPALA · UGANDA</span>
+          <span class="hero-art-seal" aria-hidden="true">LE<br>CARNET<br>OUGANDAIS</span>
         </div>
         <figcaption>
-          <span data-fr="Écoutez. Répétez. Prenez la parole." data-en="Listen. Repeat. Find your voice.">Écoutez. Répétez. Prenez la parole.</span>
-          <span class="hero-art-issue" id="homepageVideoLabel">VOLUME I</span>
+          <span data-fr="Le français, l’Ouganda et les histoires qui nous rapprochent." data-en="French, Uganda, and the stories that bring us closer.">Le français, l’Ouganda et les histoires qui nous rapprochent.</span>
+          <span class="hero-art-issue">01 / LE CARNET</span>
         </figcaption>
       </figure>
     </div>
@@ -230,11 +228,13 @@
 <!-- Speaking series -->
 <section id="parole" class="section section--speaking">
   <div class="wrap speaking-inner">
-    <div class="speaking-art" aria-hidden="true">
-      <span class="speaking-art-kicker" data-fr="SIX VOLUMES · FRANÇAIS VIVANT" data-en="SIX VOLUMES · EVERYDAY FRENCH">SIX VOLUMES · FRANÇAIS VIVANT</span>
-      <div class="speaking-art-title">Prendre<br><em>la Parole</em></div>
-      <div class="speaking-art-sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <span class="speaking-art-volume">I — VI</span><span class="speaking-art-flag">🇫🇷</span>
+    <div class="speaking-art speaking-art--video">
+      <video class="speaking-art-video" controls playsinline preload="metadata"
+        poster="https://res.cloudinary.com/qhy0dqwf/video/upload/so_0/v1795873230/prendre-la-parole-vol-v.jpg"
+        aria-label="Prendre la Parole — Volume V">
+        <source src="https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873230/prendre-la-parole-vol-v.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
     </div>
     <div class="speaking-copy">
       <p class="eyebrow" data-fr="Le français prend la parole" data-en="French finds its voice">Le français prend la parole</p>
@@ -387,14 +387,8 @@
 <script src="culture-story-arts-travel.js"></script>
 
 <script>
-/* Homepage features rotate on a stable 12-hour window, without hiding any culture category. */
+/* Culture feature cards rotate on a stable two-hour window, without hiding any category. */
 (function () {
-  const videos = [
-    { label: "VOLUME I", src: "https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873233/prendre-la-parole-vol-i.mp4" },
-    { label: "VOLUME II", src: "https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873235/prendre-la-parole-vol-ii.mp4" },
-    { label: "VOLUME III", src: "https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873233/prendre-la-parole-vol-iii.mp4" },
-    { label: "VOLUME V", src: "https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873230/prendre-la-parole-vol-v.mp4" }
-  ];
   const categories = [
     { id:"culture", label:"Culture", icon:"🏠", noteFr:"Les visages, les voix et la vie quotidienne", noteEn:"People, voices and everyday life", image:"/images/culture-2.jpg" },
     { id:"voyages", label:"Voyages", icon:"🗺️", noteFr:"Des lieux à parcourir et à raconter", noteEn:"Places to explore and stories to tell", image:"/images/voyages-1.jpg" },
@@ -407,15 +401,8 @@
     { id:"geographie", label:"Géographie", icon:"🏔️", image:"/images/geographie-1.jpg" },
     { id:"gastronomie", label:"Gastronomie", icon:"🍽️", image:"/images/gastronomie-1.jpg" }
   ];
-  const slot = Math.floor(Date.now() / (12 * 60 * 60 * 1000));
-  const video = videos[slot % videos.length];
-  const player = document.getElementById("homepageFeaturedVideo");
-  const videoLabel = document.getElementById("homepageVideoLabel");
-  if (player && video) {
-    const source = player.querySelector("source");
-    if (source && source.src !== video.src) { source.src = video.src; player.load(); }
-    if (videoLabel) videoLabel.textContent = video.label;
-  }
+  // Featured culture categories change every two hours; the Volume V promo video stays fixed.
+  const slot = Math.floor(Date.now() / (2 * 60 * 60 * 1000));
 
   const featureGrid = document.querySelector(".culture-feature-grid");
   const allGrid = document.querySelector(".category-grid");
