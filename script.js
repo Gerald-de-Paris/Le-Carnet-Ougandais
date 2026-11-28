@@ -39,7 +39,7 @@ const translations = {
   track3_desc: { fr: "Négations, pronoms, routines, questions développées, comparaisons et réponses naturelles.", en: "Negatives, pronouns, routines, developed questions, comparisons, and natural responses." },
   track3_progress: { fr: "10 leçons disponibles", en: "10 lessons available" },
 
-  track4_title: { fr: "Passage A2 → B1", en: "A2 → B1 Bridge" },
+  track4_title: { fr: "Bridge", en: "Bridge" },
   track4_desc: { fr: "Le passé composé (avoir & être) — imparfait, futur, conditionnel à venir.", en: "The passé composé (avoir & être) — imperfect, future, conditional coming next." },
   track4_progress: { fr: "11 leçons disponibles", en: "11 lessons available" },
 
