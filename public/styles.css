@@ -1795,3 +1795,28 @@ body{background:var(--mag-paper)}
  .hero-video-frame{aspect-ratio:16/9;height:auto!important;max-height:none}
  .homepage-featured-video{width:100%;height:100%;object-fit:contain}
 }
+
+
+/* Prendre la Parole homepage feature: fixed, responsive Volume V player. */
+.speaking-art--video{
+  display:block;
+  min-height:0;
+  aspect-ratio:16/9;
+  padding:0;
+  background:#102d24;
+  overflow:hidden;
+}
+.speaking-art--video:before,
+.speaking-art--video:after{display:none}
+.speaking-art-video{
+  display:block;
+  width:100%;
+  height:100%;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  background:#102d24;
+}
+@media(max-width:760px){
+  .speaking-art--video{min-height:0;max-width:none}
+  .speaking-art-video{width:100%;height:100%;object-fit:contain}
+}
