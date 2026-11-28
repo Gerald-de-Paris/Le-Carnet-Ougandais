@@ -1265,10 +1265,10 @@ body{background:var(--parchment);color:var(--ink);font-size:16px;letter-spacing:
 @media(max-width:680px){.french-nugget-image{height:190px;min-height:190px;max-height:220px}.french-nugget-entry{gap:.8rem;padding:.85rem}}
 
 
-/* Homepage contrast fixes */
-.section--bulletin .bulletin-title { color:#fffdf8; }
+/* Homepage contrast fixes for the light editorial surfaces shown on the homepage */
+.section--bulletin .bulletin-title,
 .section--bulletin .bulletin-lede,
-.section--bulletin .bulletin-status { color:#fffdf8; }
+.section--bulletin .bulletin-status { color:#26372f; }
 .section--bulletin .featured-bulletin-card,
 .section--bulletin .bulletin-card { color:#20352b; }
 .section--bulletin .featured-bulletin-card h3,
@@ -1278,8 +1278,8 @@ body{background:var(--parchment);color:var(--ink);font-size:16px;letter-spacing:
 .section--bulletin .bulletin-body-text,
 .section--bulletin .bulletin-meta time { color:#45564d; }
 .section--bulletin .bulletin-details summary,
-.section--bulletin .bulletin-archive-toggle { color:#f3d58f; }
+.section--bulletin .bulletin-archive-toggle { color:#873d2b; }
 .section--about .about-content,
 .section--about .about-content p,
-.section--about .about-content .section-title { color:#fffdf8; }
-.section--about .about-content .eyebrow { color:#e8c77e; }
+.section--about .about-content .section-title { color:#26372f; }
+.section--about .about-content .eyebrow { color:#873d2b; }
