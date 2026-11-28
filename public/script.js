@@ -29,19 +29,19 @@ const translations = {
     en: "A place to learn and share French, simply and without taking ourselves too seriously."
   },
 
-  track1_title: { fr: "Fondations A1", en: "A1 Foundation" },
+  track1_title: { fr: "Foundation", en: "Foundation" },
   track1_desc: { fr: "Sons, salutations, présentations, questions simples et stratégies pour communiquer.", en: "Sounds, greetings, introductions, simple questions, and communication repair." },
   track1_progress: { fr: "5 / 5 leçons disponibles", en: "5 / 5 lessons available" },
 
-  track2_title: { fr: "Passage A1 → A2", en: "A1 → A2 Transition" },
+  track2_title: { fr: "A1", en: "A1" },
   track2_desc: { fr: "Articles, être/avoir, présent, nombres, heure, futur proche, comparatifs.", en: "Articles, être/avoir, present tense, numbers, time, near future, comparatives." },
   track2_progress: { fr: "8 / 8 leçons disponibles", en: "8 / 8 lessons available" },
 
-  track3_title: { fr: "Communication A2", en: "A2 Communication" },
+  track3_title: { fr: "A2", en: "A2" },
   track3_desc: { fr: "Négations, pronoms, routines, questions développées, comparaisons et réponses naturelles.", en: "Negatives, pronouns, routines, developed questions, comparisons, and natural responses." },
   track3_progress: { fr: "10 leçons disponibles", en: "10 lessons available" },
 
-  track4_title: { fr: "Passage A2 → B1", en: "A2 → B1 Bridge" },
+  track4_title: { fr: "Bridge", en: "Bridge" },
   track4_desc: { fr: "Le passé composé (avoir & être) — imparfait, futur, conditionnel à venir.", en: "The passé composé (avoir & être) — imperfect, future, conditional coming next." },
   track4_progress: { fr: "11 leçons disponibles", en: "11 lessons available" },
 
