@@ -1533,3 +1533,97 @@ textarea *,
 @media(prefers-reduced-motion:reduce){
  .piege-launch,.piege-series-start,.piege-option,.piege-primary-button{transition:none}
 }
+
+
+/* Track 7–8 story audio: one clear, shared control per complete story */
+.story-audio,.track-audio-wrap{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  margin:0 0 22px;
+}
+.story-listen-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  min-height:54px;
+  max-width:100%;
+  padding:8px 18px 8px 9px;
+  border:1px solid rgba(23,37,31,.12);
+  border-radius:999px;
+  background:#173b31;
+  color:#fffdf8;
+  box-shadow:0 8px 22px rgba(23,37,31,.14);
+  font-family:var(--body);
+  font-size:.9rem;
+  font-weight:650;
+  letter-spacing:0;
+  cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.story-listen-btn:hover{
+  background:#214b3a;
+  box-shadow:0 11px 26px rgba(23,37,31,.18);
+  transform:translateY(-1px);
+}
+.story-listen-btn:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.audio-play-icon{
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  flex:0 0 36px;
+  border-radius:50%;
+  background:#f3d89c;
+  color:#173b31;
+  font-size:.78rem;
+  padding-left:2px;
+}
+.story-listen-label{white-space:nowrap}
+.audio-equalizer{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  height:22px;
+  margin-left:4px;
+  padding-left:10px;
+  border-left:1px solid rgba(255,253,248,.22);
+}
+.audio-equalizer i{
+  display:block;
+  width:3px;
+  height:6px;
+  border-radius:4px;
+  background:#e7c77e;
+  opacity:.78;
+}
+.story-listen-btn.is-playing{
+  background:#a8472d;
+  color:#fffdf8;
+}
+.story-listen-btn.is-playing .audio-play-icon{
+  background:#fff0d1;
+  color:#8d3825;
+}
+.story-listen-btn.is-playing .audio-equalizer i{
+  animation:storyAudioBars .72s ease-in-out infinite alternate;
+}
+.story-listen-btn.is-playing .audio-equalizer i:nth-child(2){animation-delay:.12s}
+.story-listen-btn.is-playing .audio-equalizer i:nth-child(3){animation-delay:.24s}
+.story-listen-btn.is-playing .audio-equalizer i:nth-child(4){animation-delay:.36s}
+@keyframes storyAudioBars{
+  from{height:5px}
+  to{height:19px}
+}
+@media(max-width:760px){
+  .story-audio,.track-audio-wrap{margin-bottom:18px}
+  .story-listen-btn{min-height:52px;padding-right:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-listen-btn,.story-listen-btn.is-playing .audio-equalizer i{animation:none;transition:none}
+}

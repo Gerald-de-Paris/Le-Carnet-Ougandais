@@ -56,11 +56,11 @@ const translations = {
 
 
   track7_title: { fr: "Histoires vivantes", en: "Living Stories" },
-  track7_desc: { fr: "Des récits pour imaginer, ressentir et répondre en français.", en: "Stories for imagining, experiencing, and responding in French." },
-  track7_progress: { fr: "6 histoires disponibles", en: "6 stories available" },
+  track7_desc: { fr: "Des histoires et des situations du quotidien pour consolider A2 et entrer progressivement dans B1.", en: "Stories and everyday situations to consolidate A2 and move gradually into B1." },
+  track7_progress: { fr: "10 histoires disponibles", en: "10 stories available" },
   track8_title: { fr: "Lire, comprendre, raconter", en: "Read, understand, retell" },
-  track8_desc: { fr: "Lire des récits et en discuter avec précision.", en: "Read stories and discuss them precisely." },
-  track8_progress: { fr: "6 récits disponibles", en: "6 stories available" },
+  track8_desc: { fr: "Des récits plus développés pour comprendre les intentions, interpréter, argumenter et raconter — de A2+ vers B1.", en: "Longer stories to understand intentions, interpret, give reasons and retell — moving from A2+ towards B1." },
+  track8_progress: { fr: "10 récits disponibles", en: "10 stories available" },
 
   t2_8_title: { fr: "Prix et quantités utiles", en: "Useful prices and quantities" },
   t2_8_obj: { fr: "demander un prix, indiquer une quantité et faire un achat simple.", en: "ask a price, state a quantity, and make a simple purchase." },
@@ -1145,54 +1145,120 @@ window.addEventListener("pagehide", () => {
 
 document.addEventListener("DOMContentLoaded", initListenButtons);
 
+let activeStoryAudioButton = null;
+
+function resetStoryAudioButton(button) {
+  if (!button) return;
+  button.classList.remove("is-playing");
+  button.setAttribute("aria-pressed", "false");
+  const label = button.querySelector(".story-listen-label");
+  const lang = document.documentElement.getAttribute("data-lang") || "fr";
+  if (label) label.textContent = lang === "en" ? "Listen to the story" : "Écouter l’histoire";
+  button.setAttribute("aria-label", lang === "en" ? "Listen to the story in French" : "Écouter l’histoire en français");
+}
+
+function stopStoryAudioPlayback() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  resetStoryAudioButton(activeStoryAudioButton);
+  activeStoryAudioButton = null;
+}
+
+function bindStoryAudioButton(button, getFrenchText) {
+  if (!button || button.dataset.bound === "true") return;
+  button.dataset.bound = "true";
+
+  button.addEventListener("click", () => {
+    if (activeStoryAudioButton === button && window.speechSynthesis.speaking) {
+      stopStoryAudioPlayback();
+      return;
+    }
+
+    stopStoryAudioPlayback();
+    const frenchText = getFrenchText().trim();
+    if (!frenchText) return;
+
+    const utterance = new SpeechSynthesisUtterance(frenchText);
+    utterance.lang = "fr-FR";
+    utterance.rate = 0.92;
+    const frenchVoice = cachedVoices.find((voice) => voice.lang && voice.lang.toLowerCase().startsWith("fr"));
+    if (frenchVoice) utterance.voice = frenchVoice;
+
+    activeStoryAudioButton = button;
+    button.classList.add("is-playing");
+    button.setAttribute("aria-pressed", "true");
+    const label = button.querySelector(".story-listen-label");
+    const lang = document.documentElement.getAttribute("data-lang") || "fr";
+    if (label) label.textContent = lang === "en" ? "Playing now — stop" : "Lecture en cours — arrêter";
+    button.setAttribute("aria-label", lang === "en" ? "Stop French story audio" : "Arrêter l’écoute de l’histoire");
+
+    const finish = () => {
+      if (activeStoryAudioButton === button) {
+        resetStoryAudioButton(button);
+        activeStoryAudioButton = null;
+      }
+    };
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    window.speechSynthesis.speak(utterance);
+  });
+}
+
 function initStoryAudio() {
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
 
+  // Track 8: the audio control is inside the French story block.
   document.querySelectorAll("[data-story-audio]").forEach((wrap) => {
-    const story = wrap.previousElementSibling;
-    if (!story || !story.classList.contains("story-block")) return;
+    const story = wrap.closest(".story-block") || wrap.previousElementSibling;
+    if (!story) return;
     const button = wrap.querySelector("button");
-    if (!button || button.dataset.bound === "true") return;
-    button.dataset.bound = "true";
-    button.addEventListener("click", () => {
-      const frenchText = Array.from(story.querySelectorAll("p"))
-        .map((p) => p.textContent.trim()).filter(Boolean).join(" ");
-      if (!frenchText) return;
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(frenchText);
-      utterance.lang = "fr-FR";
-      utterance.rate = 0.9;
-      const frenchVoice = cachedVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith("fr"));
-      if (frenchVoice) utterance.voice = frenchVoice;
-      button.classList.add("is-playing");
-      utterance.onend = () => button.classList.remove("is-playing");
-      utterance.onerror = () => button.classList.remove("is-playing");
-      window.speechSynthesis.speak(utterance);
+    bindStoryAudioButton(button, () => {
+      return Array.from(story.children)
+        .filter((child) => child.tagName === "P")
+        .map((paragraph) => paragraph.textContent.trim())
+        .filter(Boolean)
+        .join(" ");
     });
   });
 
+  // Track 7: one audio control reads the complete dialogue, not each small dialogue card.
   document.querySelectorAll("[data-track-story-audio]").forEach((button) => {
-    if (button.dataset.bound === "true") return;
-    button.dataset.bound = "true";
-    button.addEventListener("click", () => {
+    bindStoryAudioButton(button, () => {
       const lesson = button.closest(".lesson-detail");
-      if (!lesson) return;
-      const frenchText = Array.from(lesson.querySelectorAll(".dialogue-text p"))
-        .map((p) => p.textContent.trim()).filter(Boolean).join(" ");
-      if (!frenchText) return;
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(frenchText);
-      utterance.lang = "fr-FR";
-      utterance.rate = 0.9;
-      const frenchVoice = cachedVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith("fr"));
-      if (frenchVoice) utterance.voice = frenchVoice;
-      button.classList.add("is-playing");
-      utterance.onend = () => button.classList.remove("is-playing");
-      utterance.onerror = () => button.classList.remove("is-playing");
-      window.speechSynthesis.speak(utterance);
+      if (!lesson) return "";
+      return Array.from(lesson.querySelectorAll(".dialogue-text p"))
+        .map((paragraph) => paragraph.textContent.trim())
+        .filter(Boolean)
+        .join(" ");
     });
   });
 }
+
+document.addEventListener("DOMContentLoaded", initStoryAudio);
+window.addEventListener("pagehide", stopStoryAudioPlayback);
+
+// Only add a fallback control to older story blocks that do not already provide
+// a dedicated story-level audio button. Track 7 and Track 8 use explicit controls.
+function initStoryListenButtons() {
+  if (!("speechSynthesis" in window)) return;
+  document.querySelectorAll(".story-block").forEach((block) => {
+    if (block.querySelector("[data-story-audio]")) return;
+    if (block.nextElementSibling && block.nextElementSibling.matches("[data-story-audio]")) return;
+    if (block.querySelector(":scope > .story-listen-btn")) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "story-listen-btn";
+    button.innerHTML = '<span class="audio-play-icon" aria-hidden="true">▶</span><span class="story-listen-label">Écouter l’histoire</span><span class="audio-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+    block.prepend(button);
+    bindStoryAudioButton(button, () => Array.from(block.children)
+      .filter((child) => child.tagName === "P")
+      .map((paragraph) => paragraph.textContent.trim())
+      .filter(Boolean)
+      .join(" "));
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initStoryListenButtons);
 
 // ============================================
 // CULTURE CATEGORIES — five doors into Uganda, each with
