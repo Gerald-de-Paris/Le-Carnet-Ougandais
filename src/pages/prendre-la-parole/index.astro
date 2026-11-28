@@ -99,19 +99,19 @@ const episodes = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Prendre la Parole is a MUBS French Club video series for building confidence in everyday French, one expression at a time." />
+  <meta name="description" content="Prendre la Parole brings French into everyday life through short videos, useful expressions and words." />
   <title>Prendre la Parole · MUBS French Club</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    :root { --pl-ink:var(--ink); --pl-muted:var(--ink-soft); --pl-line:rgba(151,56,30,.18); --pl-paper:var(--parchment); --pl-blue:var(--leaf); --pl-red:var(--laterite); }
-    body { background:var(--parchment); color:var(--ink); font-family:var(--body); }
+    :root { --pl-line:rgba(151,56,30,.18); }
+    body { background:var(--parchment); color:var(--ink); font-family:var(--body); overflow-x:hidden; }
     .pl-wrap { width:min(1080px, calc(100% - 40px)); margin-inline:auto; }
-    .pl-header { position:sticky; top:0; z-index:50; padding:16px 0; background:rgba(243,233,216,.88); backdrop-filter:blur(14px) saturate(160%); -webkit-backdrop-filter:blur(14px) saturate(160%); border-bottom:1px solid rgba(255,255,255,.45); box-shadow:var(--shadow-soft); }
+    .pl-header { position:sticky; top:0; z-index:50; padding:16px 0; background:rgba(243,233,216,.94); backdrop-filter:blur(14px) saturate(160%); -webkit-backdrop-filter:blur(14px) saturate(160%); border-bottom:1px solid rgba(255,255,255,.45); box-shadow:var(--shadow-soft); }
     .pl-header-inner { display:flex; justify-content:space-between; align-items:center; gap:18px; }
     .pl-brand { color:var(--ink); text-decoration:none; font-family:var(--display); font-weight:650; letter-spacing:-.02em; }
     .pl-back { color:var(--laterite); text-decoration:none; font-family:var(--mono); font-size:.82rem; }
     .pl-back:hover { text-decoration:underline; text-underline-offset:4px; }
-    .pl-hero { padding:76px 0 54px; }
+    .pl-hero { padding:64px 0 42px; }
     .pl-kicker { text-transform:uppercase; letter-spacing:.12em; color:var(--leaf); font-family:var(--mono); font-weight:600; font-size:.78rem; }
     .pl-hero h1 { font-family:var(--display); font-size:clamp(2.7rem,7vw,5.4rem); font-weight:600; line-height:.98; letter-spacing:-.045em; margin:16px 0; color:var(--ink); }
     .pl-tagline { font-family:var(--display); font-size:clamp(1.15rem,2.4vw,1.55rem); color:var(--laterite); font-weight:600; }
@@ -120,14 +120,13 @@ const episodes = [
     .pl-credit strong { color:var(--ink); }
     .pl-section-head { display:flex; justify-content:space-between; align-items:end; gap:16px; margin:25px 0 22px; }
     .pl-section-head h2 { margin:0; font-family:var(--display); font-weight:600; font-size:clamp(1.7rem,3vw,2.35rem); letter-spacing:-.035em; color:var(--ink); }
-    .pl-count { color:var(--ink-soft); font-family:var(--mono); font-size:.8rem; }
     .pl-list { display:grid; gap:22px; padding-bottom:72px; }
-    .pl-card { display:grid; grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr); background:var(--cream); border:1px solid rgba(151,56,30,.16); border-radius:20px; overflow:hidden; box-shadow:var(--shadow-soft); }
-    .pl-media { min-width:0; background:var(--ink); display:flex; justify-content:center; align-items:center; padding:0; color:var(--cream); }
-    .pl-video { width:100%; height:auto; aspect-ratio:9/16; max-height:620px; display:block; object-fit:contain; background:#171717; }
+    .pl-card { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:stretch; background:var(--cream); border:1px solid rgba(151,56,30,.16); border-radius:20px; overflow:hidden; box-shadow:var(--shadow-soft); min-width:0; }
+    .pl-media { min-width:0; min-height:0; background:#171717; display:flex; justify-content:center; align-items:center; padding:0; color:var(--cream); overflow:hidden; }
+    .pl-video { width:100%; height:100%; max-height:560px; min-height:280px; display:block; object-fit:contain; object-position:center; background:#171717; }
     .pl-video-error { color:var(--cream); padding:12px; font-size:.85rem; }
     .pl-video-error-message { margin:0; padding:12px 16px; background:#fff0e8; color:#873d2b; font-size:.85rem; line-height:1.5; }
-    .pl-content { padding:clamp(22px,4vw,36px); }
+    .pl-content { min-width:0; padding:clamp(22px,3.2vw,36px); overflow-wrap:anywhere; }
     .pl-volume { color:var(--laterite); font-family:var(--mono); font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
     .pl-content h3 { font-family:var(--display); color:var(--ink); font-size:clamp(1.5rem,3vw,2rem); font-weight:650; line-height:1.1; letter-spacing:-.025em; margin:9px 0 4px; }
     .pl-subtitle { color:var(--leaf); font-size:.9rem; margin:0 0 18px; }
@@ -143,7 +142,18 @@ const episodes = [
     .pl-note { border-left:3px solid var(--laterite); padding:10px 14px; margin-top:15px; background:#f8efdf; color:var(--ink-soft); font-size:.88rem; line-height:1.5; }
     .pl-footer { border-top:1px solid rgba(151,56,30,.18); padding:26px 0 38px; color:var(--ink-soft); font-size:.88rem; }
     .pl-footer strong { color:var(--ink); }
-    @media (max-width:760px) { .pl-hero{padding:55px 0 36px}.pl-card{grid-template-columns:1fr}.pl-media{min-height:0}.pl-video{width:min(100%,420px);max-height:none;margin-inline:auto}.pl-section-head{align-items:start;flex-direction:column} }
+    @media (max-width:760px) {
+      .pl-wrap { width:min(100% - 28px, 560px); }
+      .pl-hero { padding:46px 0 30px; }
+      .pl-header-inner { gap:12px; }
+      .pl-brand { max-width:48%; line-height:1.25; }
+      .pl-back { max-width:48%; text-align:right; line-height:1.4; }
+      .pl-card { grid-template-columns:minmax(0,1fr); }
+      .pl-media { min-height:0; }
+      .pl-video { width:100%; height:auto; min-height:0; max-height:520px; aspect-ratio:16/9; object-fit:contain; }
+      .pl-section-head { align-items:start; flex-direction:column; }
+      .pl-content { padding:24px 22px 28px; }
+    }
   </style>
 </head>
 <body>
@@ -156,19 +166,17 @@ const episodes = [
   <main class="pl-wrap">
     <section class="pl-hero">
       <p class="pl-kicker">A MUBS French Club speaking series</p>
-      <h1>Prendre<br />la Parole <span aria-hidden="true">🇫🇷</span></h1>
+      <h1>Prendre<br />la Parole</h1>
       <p class="pl-tagline">French isn't just learned. It's spoken.</p>
-      <p class="pl-intro">You don't become confident in a language by memorising a dictionary. You build confidence by finding the words when you need them. Prendre la Parole brings French into everyday life through short videos, useful expressions and real-world situations. Listen, repeat, practise — then make the words your own.</p>
+      <p class="pl-intro">Prendre la Parole brings French into everyday life through short videos, useful expressions and words. Listen, repeat, practise — then make the words your own.</p>
       <div class="pl-credit">
         <span><strong>By:</strong> MUBS French Club</span>
         <span><strong>Original concept:</strong> Robert Tumusiime</span>
-        <span><strong>Format:</strong> Six practical volumes</span>
       </div>
     </section>
     <section aria-labelledby="episodes-title">
       <div class="pl-section-head">
-        <h2 id="episodes-title">Six volumes. Everyday French.</h2>
-        <span class="pl-count">01 — 06 · Watch and practise</span>
+        <h2 id="episodes-title">Everyday French, one conversation at a time.</h2>
       </div>
       <div class="pl-list">
         {episodes.map((episode) => (
@@ -203,7 +211,7 @@ const episodes = [
   <footer class="pl-footer">
     <div class="pl-wrap">
       <strong>Prendre la Parole</strong> · A MUBS French Club initiative.<br />
-      Original concept by Robert Tumusiime. <em>Le français, notre fierté.</em> 🇫🇷
+      Original concept by Robert Tumusiime. <em>Le français, notre fierté.</em>
     </div>
   </footer>
   <script>
@@ -234,7 +242,7 @@ const episodes = [
           if (!slot.querySelector(".pl-video-error-message")) {
             const message = document.createElement("p");
             message.className = "pl-video-error-message";
-            message.textContent = "Video unavailable. Confirm the file exists in public/videos/ and uses MP4 (H.264/AAC).";
+            message.textContent = "Video unavailable. Confirm the Cloudinary URL or local file exists and uses MP4 (H.264/AAC).";
             slot.appendChild(message);
           }
         });
