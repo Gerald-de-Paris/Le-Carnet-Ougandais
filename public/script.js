@@ -2063,15 +2063,6 @@ const bulletins = [
   }
 ,
   {
-    bulletin_number: 11,
-    collection: "French Nuggets",
-    title: "French words love a plot twist!",
-    image: "/images/nugget-11.jpg",
-    caption: "That French word looks familiar. Don't trust it yet — it might mean something completely different.",
-    body: "A few examples worth remembering:\n\nUne injure = an insult. It is not an injury. An injury is une blessure.\n\nLe théâtre = the theatre or a playhouse. For a cinema, say le cinéma.\n\nL'argent = money in general. La monnaie can mean change or currency.\n\nTry these:\n\nIl m'a fait une injure. — He insulted me.\n\nElle a une blessure au bras. — She has an injury on her arm.\n\nJe vais au cinéma. — I'm going to the cinema.\n\nThe trick? Don't trust a word just because it looks familiar. French has a few identity thieves.\n\nA good vocabulary is useful. A suspicious mind is even better.",
-    created_at: "2026-11-11"
-  },
-  {
     bulletin_number: 12,
     collection: "French Nuggets",
     image: "/images/nugget-12.jpg",
