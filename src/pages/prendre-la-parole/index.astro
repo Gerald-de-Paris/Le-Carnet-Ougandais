@@ -111,7 +111,17 @@ const episodes = [
     .pl-brand { color:var(--ink); text-decoration:none; font-family:var(--display); font-weight:650; letter-spacing:-.02em; }
     .pl-back { color:var(--laterite); text-decoration:none; font-family:var(--mono); font-size:.82rem; }
     .pl-back:hover { text-decoration:underline; text-underline-offset:4px; }
-    .pl-hero { padding:64px 0 42px; }
+    .pl-hero { padding:64px 0 42px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(28px,5vw,64px); }
+    .pl-brand-art { min-height:390px; position:relative; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; padding:clamp(22px,3vw,34px); background:#244d3e; border:1px solid rgba(232,208,154,.38); box-shadow:12px 12px 0 rgba(201,163,90,.14); }
+    .pl-brand-art:before,.pl-brand-art:after { content:""; position:absolute; border:1px solid rgba(221,192,126,.32); border-radius:50%; width:350px; height:350px; left:50%; top:50%; transform:translate(-50%,-50%); pointer-events:none; }
+    .pl-brand-art:after { width:275px; height:275px; }
+    .pl-brand-art-kicker,.pl-brand-art-volume { position:relative; z-index:1; font-family:var(--mono); font-size:.68rem; letter-spacing:.16em; color:#ddc27e; }
+    .pl-brand-art-title { position:relative; z-index:1; align-self:center; text-align:center; font-family:Georgia,serif; font-size:clamp(3rem,6vw,5.1rem); line-height:.85; letter-spacing:-.06em; color:#fffaf0; }
+    .pl-brand-art-title em { font-weight:400; color:#dfb875; }
+    .pl-brand-art-sound { position:relative; z-index:1; display:flex; justify-content:center; align-items:center; gap:7px; height:52px; }
+    .pl-brand-art-sound i { display:block; width:4px; height:16px; border-radius:4px; background:#dfb875; opacity:.88; }
+    .pl-brand-art-sound i:nth-child(2n) { height:30px; }.pl-brand-art-sound i:nth-child(3n) { height:42px; }.pl-brand-art-sound i:nth-child(4n) { height:23px; }
+    .pl-hero-copy { min-width:0; }
     .pl-kicker { text-transform:uppercase; letter-spacing:.12em; color:var(--leaf); font-family:var(--mono); font-weight:600; font-size:.78rem; }
     .pl-hero h1 { font-family:var(--display); font-size:clamp(2.7rem,7vw,5.4rem); font-weight:600; line-height:.98; letter-spacing:-.045em; margin:16px 0; color:var(--ink); }
     .pl-tagline { font-family:var(--display); font-size:clamp(1.15rem,2.4vw,1.55rem); color:var(--laterite); font-weight:600; }
@@ -144,7 +154,9 @@ const episodes = [
     .pl-footer strong { color:var(--ink); }
     @media (max-width:760px) {
       .pl-wrap { width:min(100% - 28px, 560px); }
-      .pl-hero { padding:46px 0 30px; }
+      .pl-hero { padding:38px 0 30px; grid-template-columns:minmax(0,1fr); gap:28px; }
+      .pl-brand-art { min-height:300px; }
+      .pl-brand-art-title { font-size:clamp(3rem,12vw,4.6rem); }
       .pl-header-inner { gap:12px; }
       .pl-brand { max-width:48%; line-height:1.25; }
       .pl-back { max-width:48%; text-align:right; line-height:1.4; }
@@ -165,13 +177,21 @@ const episodes = [
   </header>
   <main class="pl-wrap">
     <section class="pl-hero">
-      <p class="pl-kicker">A MUBS French Club speaking series</p>
-      <h1>Prendre<br />la Parole</h1>
-      <p class="pl-tagline">French isn't just learned. It's spoken.</p>
-      <p class="pl-intro">Prendre la Parole brings French into everyday life through short videos, useful expressions and words. Listen, repeat, practise — then make the words your own.</p>
-      <div class="pl-credit">
-        <span><strong>By:</strong> MUBS French Club</span>
-        <span><strong>Original concept:</strong> Robert Tumusiime</span>
+      <div class="pl-brand-art" aria-label="Prendre la Parole visual identity">
+        <span class="pl-brand-art-kicker">MUBS FRENCH CLUB · SPEAKING SERIES</span>
+        <div class="pl-brand-art-title">Prendre<br /><em>la Parole</em></div>
+        <div class="pl-brand-art-sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="pl-brand-art-volume">I — VI</span>
+      </div>
+      <div class="pl-hero-copy">
+        <p class="pl-kicker">A MUBS French Club speaking series</p>
+        <h1>Prendre<br />la Parole</h1>
+        <p class="pl-tagline">French isn't just learned. It's spoken.</p>
+        <p class="pl-intro">Prendre la Parole brings French into everyday life through short videos, useful expressions and words. Listen, repeat, practise — then make the words your own.</p>
+        <div class="pl-credit">
+          <span><strong>By:</strong> MUBS French Club</span>
+          <span><strong>Original concept:</strong> Robert Tumusiime</span>
+        </div>
       </div>
     </section>
     <section aria-labelledby="episodes-title">
