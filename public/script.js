@@ -56,11 +56,11 @@ const translations = {
 
 
   track7_title: { fr: "Histoires vivantes", en: "Living Stories" },
-  track7_desc: { fr: "Des récits pour imaginer, ressentir et répondre en français.", en: "Stories for imagining, experiencing, and responding in French." },
-  track7_progress: { fr: "6 histoires disponibles", en: "6 stories available" },
+  track7_desc: { fr: "Des histoires et des situations du quotidien pour consolider A2 et entrer progressivement dans B1.", en: "Stories and everyday situations to consolidate A2 and move gradually into B1." },
+  track7_progress: { fr: "10 histoires disponibles", en: "10 stories available" },
   track8_title: { fr: "Lire, comprendre, raconter", en: "Read, understand, retell" },
-  track8_desc: { fr: "Lire des récits et en discuter avec précision.", en: "Read stories and discuss them precisely." },
-  track8_progress: { fr: "6 récits disponibles", en: "6 stories available" },
+  track8_desc: { fr: "Des récits plus développés pour comprendre les intentions, interpréter, argumenter et raconter — de A2+ vers B1.", en: "Longer stories to understand intentions, interpret, give reasons and retell — moving from A2+ towards B1." },
+  track8_progress: { fr: "10 récits disponibles", en: "10 stories available" },
 
   t2_8_title: { fr: "Prix et quantités utiles", en: "Useful prices and quantities" },
   t2_8_obj: { fr: "demander un prix, indiquer une quantité et faire un achat simple.", en: "ask a price, state a quantity, and make a simple purchase." },
