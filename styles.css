@@ -1263,3 +1263,23 @@ body{background:var(--parchment);color:var(--ink);font-size:16px;letter-spacing:
 .french-nugget-copy .bulletin-body{margin-top:.6rem;padding-top:.6rem}
 .french-nugget-image{min-height:190px;max-height:250px}
 @media(max-width:680px){.french-nugget-image{height:190px;min-height:190px;max-height:220px}.french-nugget-entry{gap:.8rem;padding:.85rem}}
+
+
+/* Homepage contrast fixes */
+.section--bulletin .bulletin-title { color:#fffdf8; }
+.section--bulletin .bulletin-lede,
+.section--bulletin .bulletin-status { color:#fffdf8; }
+.section--bulletin .featured-bulletin-card,
+.section--bulletin .bulletin-card { color:#20352b; }
+.section--bulletin .featured-bulletin-card h3,
+.section--bulletin .bulletin-card h3 { color:#742d2a; }
+.section--bulletin .bulletin-caption,
+.section--bulletin .bulletin-caption-text,
+.section--bulletin .bulletin-body-text,
+.section--bulletin .bulletin-meta time { color:#45564d; }
+.section--bulletin .bulletin-details summary,
+.section--bulletin .bulletin-archive-toggle { color:#f3d58f; }
+.section--about .about-content,
+.section--about .about-content p,
+.section--about .about-content .section-title { color:#fffdf8; }
+.section--about .about-content .eyebrow { color:#e8c77e; }
