@@ -643,7 +643,7 @@ const translations = {
   about_ph_photo: { fr: "Portrait à ajouter", en: "Portrait to be added" },
 
   footer_title: { fr: "Le Carnet Ougandais", en: "Le Carnet Ougandais" },
-  footer_tagline: { fr: "Ouganda local. Français. Culture. Depuis Kampala.", en: "Local Uganda. French. Culture. From Kampala." },
+  footer_tagline: { fr: "L’Ouganda, le français et la culture — depuis Kampala.", en: "Uganda. French. Culture. From Kampala." },
   footer_fine: { fr: "Un carnet signé Gérald de Paris.", en: "A notebook by Gérald de Paris." },
 
   lock_title: { fr: "Pas de cours pour le moment", en: "No Class at the Moment" },
