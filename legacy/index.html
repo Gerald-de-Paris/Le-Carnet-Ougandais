@@ -124,14 +124,16 @@
         <p class="hero-byline"><span data-fr="Un carnet signé" data-en="A notebook by">Un carnet signé</span> <strong>Gérald de Paris</strong></p>
       </div>
       <figure class="hero-art">
-        <div class="hero-art-frame">
-          <img src="/images/culture-1.jpg" alt="Uganda seen through the Culture Notebook" fetchpriority="high">
-          <span class="hero-art-index">KAMPALA · UGANDA</span>
-          <span class="hero-art-seal" aria-hidden="true">LE<br>CARNET<br>OUGANDAIS</span>
+        <div class="hero-art-frame hero-video-frame">
+          <video id="homepageFeaturedVideo" class="homepage-featured-video" controls playsinline preload="metadata" poster="/images/culture-1.jpg" aria-label="Prendre la Parole — featured French speaking video">
+            <source src="https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873233/prendre-la-parole-vol-i.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+          <span class="hero-art-index">PRENDRE LA PAROLE · VIDÉO</span>
         </div>
         <figcaption>
-          <span data-fr="Le français, l’Ouganda et les histoires qui nous rapprochent." data-en="French, Uganda, and the stories that bring us closer.">Le français, l’Ouganda et les histoires qui nous rapprochent.</span>
-          <span class="hero-art-issue">01 / LE CARNET</span>
+          <span data-fr="Écoutez. Répétez. Prenez la parole." data-en="Listen. Repeat. Find your voice.">Écoutez. Répétez. Prenez la parole.</span>
+          <span class="hero-art-issue" id="homepageVideoLabel">VOLUME I</span>
         </figcaption>
       </figure>
     </div>
@@ -383,5 +385,82 @@
 <script src="script.js"></script>
 <script src="culture-stories-editorial.js"></script>
 <script src="culture-story-arts-travel.js"></script>
+
+<script>
+/* Homepage features rotate on a stable 12-hour window, without hiding any culture category. */
+(function () {
+  const videos = [
+    { label: "VOLUME I", src: "https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873233/prendre-la-parole-vol-i.mp4" },
+    { label: "VOLUME II", src: "https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873235/prendre-la-parole-vol-ii.mp4" },
+    { label: "VOLUME III", src: "https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873233/prendre-la-parole-vol-iii.mp4" },
+    { label: "VOLUME V", src: "https://res.cloudinary.com/qhy0dqwf/video/upload/v1795873230/prendre-la-parole-vol-v.mp4" }
+  ];
+  const categories = [
+    { id:"culture", label:"Culture", icon:"🏠", noteFr:"Les visages, les voix et la vie quotidienne", noteEn:"People, voices and everyday life", image:"/images/culture-2.jpg" },
+    { id:"voyages", label:"Voyages", icon:"🗺️", noteFr:"Des lieux à parcourir et à raconter", noteEn:"Places to explore and stories to tell", image:"/images/voyages-1.jpg" },
+    { id:"tradition", label:"Tradition", icon:"🌿", noteFr:"Les gestes et les savoir-faire transmis", noteEn:"Practices and knowledge passed on", image:"/images/tradition-1.jpg" },
+    { id:"celebration", label:"Célébration", icon:"🎉", image:"/images/celebration-1.jpg" },
+    { id:"biographie", label:"Biographie", icon:"👤", image:"/images/biographie-1.jpg" },
+    { id:"coutumes", label:"Coutumes", icon:"🤝", image:"/images/coutumes-1.jpg" },
+    { id:"arts", label:"Les Arts", icon:"🎭", image:"/images/arts-1.jpg" },
+    { id:"histoire", label:"Histoire", icon:"📜", image:"/images/histoire-1.jpg" },
+    { id:"geographie", label:"Géographie", icon:"🏔️", image:"/images/geographie-1.jpg" },
+    { id:"gastronomie", label:"Gastronomie", icon:"🍽️", image:"/images/gastronomie-1.jpg" }
+  ];
+  const slot = Math.floor(Date.now() / (12 * 60 * 60 * 1000));
+  const video = videos[slot % videos.length];
+  const player = document.getElementById("homepageFeaturedVideo");
+  const videoLabel = document.getElementById("homepageVideoLabel");
+  if (player && video) {
+    const source = player.querySelector("source");
+    if (source && source.src !== video.src) { source.src = video.src; player.load(); }
+    if (videoLabel) videoLabel.textContent = video.label;
+  }
+
+  const featureGrid = document.querySelector(".culture-feature-grid");
+  const allGrid = document.querySelector(".category-grid");
+  if (!featureGrid || !allGrid) return;
+  const byId = new Map();
+  [...featureGrid.querySelectorAll("[data-category]"), ...allGrid.querySelectorAll("[data-category]")].forEach(card => byId.set(card.dataset.category, card));
+  const start = (slot * 3) % categories.length;
+  const featured = [0,1,2].map(offset => categories[(start + offset) % categories.length]);
+  const makeFeature = item => {
+    let card = byId.get(item.id);
+    if (!card) {
+      card = document.createElement("button");
+      card.type = "button";
+      card.className = "category-card";
+      card.dataset.category = item.id;
+      const icon = document.createElement("span"); icon.className = "category-icon"; icon.setAttribute("aria-hidden","true"); icon.textContent = item.icon;
+      const name = document.createElement("span"); name.className = "category-name"; name.textContent = item.label;
+      card.append(icon,name);
+    }
+    card.classList.add("category-card--feature");
+    card.classList.remove("category-card--feature-placeholder");
+    card.innerHTML = '<span class="category-feature-top"><span aria-hidden="true"></span><span class="category-feature-arrow" aria-hidden="true">↗</span></span><span class="category-name"></span><span class="category-feature-note"></span>';
+    card.querySelector(".category-feature-top span").textContent = item.icon;
+    card.querySelector(".category-name").textContent = item.label;
+    const note = card.querySelector(".category-feature-note");
+    note.textContent = document.documentElement.dataset.lang === "en" ? (item.noteEn || "Discover stories, people and places") : (item.noteFr || "Découvrez les histoires, les personnes et les lieux");
+    card.style.setProperty("--category-image", "url('" + item.image + "')");
+    return card;
+  };
+  const featuredIds = new Set(featured.map(item => item.id));
+  featured.forEach(item => featureGrid.appendChild(makeFeature(item)));
+  categories.filter(item => !featuredIds.has(item.id)).forEach(item => {
+    const card = byId.get(item.id);
+    if (card) {
+      card.classList.remove("category-card--feature");
+      card.style.removeProperty("--category-image");
+      if (!card.querySelector(".category-icon")) {
+        card.innerHTML = '<span class="category-icon" aria-hidden="true"></span><span class="category-name"></span>';
+        card.querySelector(".category-icon").textContent = item.icon;
+        card.querySelector(".category-name").textContent = item.label;
+      }
+      allGrid.appendChild(card);
+    }
+  });
+})();
+</script>
 </body>
 </html>
