@@ -127,12 +127,8 @@
 
 <script>
 (function(){
- const toggle=document.getElementById("langToggle");
- if(!toggle) return;
  const translations={
   "Retour aux ressources":"Back to resources",
-  "Hello, French!":"Hello, French!",
-  "On commence par les fondations : reconnaître les lettres, entendre les sons, lire quelques mots et entrer dans une première conversation. Prenez le temps de prononcer chaque exemple à voix haute. Le but n'est pas d'aller vite, mais de comprendre ce que l'on dit.":"We begin with the foundations: recognising letters, hearing sounds, reading simple words and starting a first conversation. Take time to say each example aloud. The goal is understanding, not speed.",
   "L'alphabet et l'épellation":"The alphabet and spelling",
   "Les voyelles et leurs combinaisons":"Vowels and vowel combinations",
   "Lire et prononcer des mots simples":"Reading and pronouncing simple words",
@@ -143,19 +139,29 @@
   "Exemples":"Examples",
   "Exercice · 10 questions":"Exercise · 10 questions",
   "Exercice · 16 questions":"Exercise · 16 questions",
-  "Votre Turn":"Your Turn",
+  "Épelez votre prénom lentement, puis demandez à la personne de répéter ce qu'elle a écrit.":"Spell your first name slowly, then ask the person to repeat what they have written.",
+  "L'alphabet français compte les mêmes 26 lettres que l'alphabet anglais, mais leurs noms ne se prononcent pas toujours de la même manière. Apprenez le nom de chaque lettre : on les utilise pour épeler un prénom, un nom de famille, une ville ou une adresse électronique.":"The French alphabet has the same 26 letters as the English alphabet, but their names are not always pronounced in the same way. Learn the name of each letter: we use them to spell a first name, surname, city or email address.",
+  "Pour épeler, dites simplement le nom des lettres l'une après l'autre. En cas de doute, vous pouvez demander : « Vous pouvez répéter, s'il vous plaît ? »":"To spell a word, simply say the name of each letter one after another. If you are unsure, you can ask: “Could you repeat that, please?”",
+  "Les voyelles sont a, e, i, o, u et parfois y. Les autres lettres de l'alphabet sont des consonnes. Une voyelle peut se prononcer seule, mais plusieurs combinaisons changent le son que l'on entend.":"The vowels are a, e, i, o, u and sometimes y. The other letters of the alphabet are consonants. A vowel can be pronounced on its own, but some letter combinations create a different sound.",
+  "À vous · Mise en situation":"Your Turn",
   "Your Turn":"Your Turn"
  };
- const original=new Map();
- document.querySelectorAll("h1,h2,h3,p,a,th").forEach(el=>{if(translations[el.textContent.trim()]) original.set(el,el.textContent.trim());});
- toggle.addEventListener("click",()=>{
-  const english=document.documentElement.getAttribute("data-lang")!=="en";
-  document.documentElement.setAttribute("data-lang",english?"en":"fr");
-  document.documentElement.lang=english?"en":"fr";
-  toggle.querySelectorAll("[data-lang-btn]").forEach(el=>el.classList.toggle("is-active",el.dataset.langBtn===(english?"en":"fr")));
-  original.forEach((fr,el)=>{el.textContent=english?translations[fr]:fr;});
+ let original=new Map();
+ function collect(){
+  document.querySelectorAll("h1,h2,h3,p,a,th,td,li,.competence").forEach(el=>{
+   const fr=el.textContent.trim();
+   if(translations[fr]&&!original.has(el)) original.set(el,fr);
+  });
+ }
+ document.addEventListener("DOMContentLoaded",collect);
+ document.addEventListener("site-language-change",e=>{
+  if(!original.size) collect();
+  const en=e.detail?.lang==="en";
+  original.forEach((fr,el)=>{
+   if(el.isConnected) el.textContent=en?(translations[fr]||fr):fr;
+  });
   const back=document.querySelector(".back-link");
-  if(back) back.textContent=english?"← Back to resources":"← Retour aux ressources";
+  if(back) back.textContent=en?"← Back to resources":"← Retour aux ressources";
  });
 })();
 </script>
