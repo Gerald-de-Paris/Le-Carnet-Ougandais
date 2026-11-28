@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="styles.css">
 <style>
 .foundation-intro{max-width:850px;margin:0 auto 2rem}.foundation-meta{display:flex;gap:1rem;flex-wrap:wrap;margin:1.2rem 0}.foundation-meta span{padding:.45rem .8rem;background:#eeeadd;border-radius:3px;font-size:.9rem}.foundation-section{max-width:900px;margin:0 auto}.foundation-section h3{margin-top:1.7rem}.foundation-section ol,.foundation-section ul{padding-left:1.5rem}.foundation-section li{margin:.45rem 0;line-height:1.65}.foundation-table{width:100%;border-collapse:collapse;margin:1rem 0}.foundation-table th,.foundation-table td{padding:.65rem;border-bottom:1px solid #ddd;text-align:left}.foundation-table th{font-weight:700}.question-list{counter-reset:q;list-style:none;padding:0!important}.question-list li{counter-increment:q;padding:.7rem .85rem;margin:.5rem 0;background:#f1efe5;border-left:3px solid #24513f;border-radius:3px}.question-list li:before{content:counter(q) ".";font-weight:700;margin-right:.55rem;color:#24513f}.competence{padding:1rem 1.2rem;background:#e9e4d3;border-left:4px solid #c69c48;margin:1rem 0 1.4rem}.lesson-detail{scroll-margin-top:6rem}
- .alphabet-table{max-width:520px;margin:1.2rem auto 1.6rem;border:1px solid #d8d3c5;background:#fffdf7}.alphabet-table th{background:#24513f;color:#fffdf7}.alphabet-table td:first-child{width:28%;font-size:1.05rem;color:#24513f}.alphabet-table td,.alphabet-table th{padding:.55rem .9rem}.alphabet-table tbody tr:nth-child(even){background:#f3f0e7}
+ .alphabet-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:1.2rem 0 1.6rem;align-items:start}.alphabet-table{width:100%;margin:0;border:1px solid #d8d3c5;background:#fffdf7}.alphabet-table th{background:#24513f;color:#fffdf7}.alphabet-table td:first-child{width:28%;font-size:1.05rem;color:#24513f}.alphabet-table td,.alphabet-table th{padding:.55rem .9rem}.alphabet-table tbody tr:nth-child(even){background:#f3f0e7}@media(max-width:640px){.alphabet-tables{grid-template-columns:1fr;gap:.8rem}}
 </style>
 </head>
 <body>
@@ -39,23 +39,12 @@
 <div class="lesson-body foundation-section">
 <h3>Explication</h3>
 <p>L'alphabet français compte les mêmes 26 lettres que l'alphabet anglais, mais leurs noms ne se prononcent pas toujours de la même manière. Apprenez le nom de chaque lettre : on les utilise pour épeler un prénom, un nom de famille, une ville ou une adresse électronique.</p>
-<table class="foundation-table alphabet-table"><thead><tr><th>Lettre</th><th>Prononciation</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>ah</td></tr><tr><td><strong>B</strong></td><td>bé</td></tr><tr><td><strong>C</strong></td><td>cé</td></tr><tr><td><strong>D</strong></td><td>dé</td></tr><tr><td><strong>E</strong></td><td>euh</td></tr><tr><td><strong>F</strong></td><td>èf</td></tr><tr><td><strong>G</strong></td><td>jé</td></tr><tr><td><strong>H</strong></td><td>ache</td></tr><tr><td><strong>I</strong></td><td>i</td></tr><tr><td><strong>J</strong></td><td>ji</td></tr><tr><td><strong>K</strong></td><td>ka</td></tr><tr><td><strong>L</strong></td><td>èl</td></tr><tr><td><strong>M</strong></td><td>èm</td></tr><tr><td><strong>N</strong></td><td>èn</td></tr><tr><td><strong>O</strong></td><td>o</td></tr><tr><td><strong>P</strong></td><td>pé</td></tr><tr><td><strong>Q</strong></td><td>ku</td></tr><tr><td><strong>R</strong></td><td>èr</td></tr><tr><td><strong>S</strong></td><td>ès</td></tr><tr><td><strong>T</strong></td><td>té</td></tr><tr><td><strong>U</strong></td><td>u</td></tr><tr><td><strong>V</strong></td><td>vé</td></tr><tr><td><strong>W</strong></td><td>double-vé</td></tr><tr><td><strong>X</strong></td><td>iks</td></tr><tr><td><strong>Y</strong></td><td>i grec</td></tr><tr><td><strong>Z</strong></td><td>zède</td></tr></tbody></table>
+<div class="alphabet-tables"><table class="foundation-table alphabet-table" aria-label="Alphabet français A à M"><thead><tr><th>Lettre</th><th>Nom français</th></tr></thead><tbody><tr><td><strong>A</strong></td><td lang="fr" translate="no">ah</td></tr><tr><td><strong>B</strong></td><td lang="fr" translate="no">bé</td></tr><tr><td><strong>C</strong></td><td lang="fr" translate="no">cé</td></tr><tr><td><strong>D</strong></td><td lang="fr" translate="no">dé</td></tr><tr><td><strong>E</strong></td><td lang="fr" translate="no">euh</td></tr><tr><td><strong>F</strong></td><td lang="fr" translate="no">èf</td></tr><tr><td><strong>G</strong></td><td lang="fr" translate="no">jé</td></tr><tr><td><strong>H</strong></td><td lang="fr" translate="no">ache</td></tr><tr><td><strong>I</strong></td><td lang="fr" translate="no">i</td></tr><tr><td><strong>J</strong></td><td lang="fr" translate="no">ji</td></tr><tr><td><strong>K</strong></td><td lang="fr" translate="no">ka</td></tr><tr><td><strong>L</strong></td><td lang="fr" translate="no">èl</td></tr><tr><td><strong>M</strong></td><td lang="fr" translate="no">èm</td></tr></tbody></table><table class="foundation-table alphabet-table" aria-label="Alphabet français N à Z"><thead><tr><th>Lettre</th><th>Nom français</th></tr></thead><tbody><tr><td><strong>N</strong></td><td lang="fr" translate="no">èn</td></tr><tr><td><strong>O</strong></td><td lang="fr" translate="no">o</td></tr><tr><td><strong>P</strong></td><td lang="fr" translate="no">pé</td></tr><tr><td><strong>Q</strong></td><td lang="fr" translate="no">ku</td></tr><tr><td><strong>R</strong></td><td lang="fr" translate="no">èr</td></tr><tr><td><strong>S</strong></td><td lang="fr" translate="no">ès</td></tr><tr><td><strong>T</strong></td><td lang="fr" translate="no">té</td></tr><tr><td><strong>U</strong></td><td lang="fr" translate="no">u</td></tr><tr><td><strong>V</strong></td><td lang="fr" translate="no">vé</td></tr><tr><td><strong>W</strong></td><td lang="fr" translate="no">double-vé</td></tr><tr><td><strong>X</strong></td><td lang="fr" translate="no">iks</td></tr><tr><td><strong>Y</strong></td><td lang="fr" translate="no">i grec</td></tr><tr><td><strong>Z</strong></td><td lang="fr" translate="no">zède</td></tr></tbody></table></div>
 <p>Pour épeler, dites simplement le nom des lettres l'une après l'autre. En cas de doute, vous pouvez demander : « Vous pouvez répéter, s'il vous plaît ? »</p>
 <h3>Exemples</h3><ul class="lesson-examples">
 <li><strong>KATO</strong> : ka – ah – té – o</li><li><strong>PARIS</strong> : pé – ah – èr – i – ès</li><li><strong>OUGANDA</strong> : o – u – jé – ah – èn – dé – ah</li>
 </ul>
-<h3>Exercice · 10 questions</h3><ol class="question-list">
-<li>Combien de lettres compte l'alphabet français ?</li>
-<li>Écrivez les lettres qui viennent juste après F, M et R.</li>
-<li>Quelle lettre se prononce « double-vé » ?</li>
-<li>Quelle lettre se prononce « i grec » ?</li>
-<li>Épelez le mot <em>AMI</em> en utilisant les noms français des lettres.</li>
-<li>Épelez le mot <em>LAC</em>.</li>
-<li>Remettez ces lettres dans l'ordre pour former un mot connu : R – A – P – I – S.</li>
-<li>Vous êtes à l'accueil d'une école. La personne écrit votre prénom sur la liste, mais ne le comprend pas. Que dites-vous avant de l'épeler ?</li>
-<li>Épelez votre prénom lentement, puis demandez à la personne de répéter ce qu'elle a écrit.</li>
-<li>Pourquoi est-il important de prononcer le nom de chaque lettre clairement quand on épelle ?</li>
-</ol>
+<h3>Exercice · 5 questions de réflexion</h3><ol class="question-list"><li>Un agent d'accueil comprend mal votre nom et l'écrit avec deux lettres incorrectes. Comment reprenez-vous la conversation, épellez-vous votre nom clairement et vérifiez-vous la correction ?</li><li>Vous devez épeler votre prénom et votre nom de famille au téléphone. Votre interlocuteur ne connaît pas les noms français des lettres. Quelle stratégie utilisez-vous pour éviter les erreurs ?</li><li>Choisissez un prénom ou un nom de lieu que vous connaissez. Épelez-le en français, puis expliquez quelles lettres pourraient être confondues par une personne qui pense en anglais.</li><li>Votre camarade prononce les lettres à l'anglaise lorsqu'il épelle une adresse électronique. Comment lui expliquez-vous la différence et comment corrigez-vous son exemple ?</li><li>Imaginez que vous transmettez un nom compliqué par téléphone. Rédigez un dialogue dans lequel vous demandez de répéter, épeler lentement et confirmer chaque partie du nom.</li></ol>
 <h3>Your Turn</h3><div class="competence"><strong>At the school reception:</strong> The receptionist is writing your name in the register but cannot understand your first name. Politely say your name, spell your first and last names slowly, then ask the receptionist to read the names back to you so you can check the spelling.</div>
 </div></article>
 <hr class="lesson-divider">
@@ -66,13 +55,11 @@
 <h3>Explication</h3>
 <p>Les voyelles sont <strong>a, e, i, o, u</strong> et parfois <strong>y</strong>. Les autres lettres de l'alphabet sont des consonnes. Une voyelle peut se prononcer seule, mais plusieurs combinaisons changent le son que l'on entend.</p>
 <table class="foundation-table"><thead><tr><th>Combinaison</th><th>Son approximatif</th><th>Exemples</th></tr></thead><tbody>
-<tr><td>ou</td><td>« ou »</td><td>vous, jour, bonjour</td></tr><tr><td>oi</td><td>« wa »</td><td>moi, trois, soir</td></tr><tr><td>au / eau</td><td>« o »</td><td>auto, bateau, beau</td></tr><tr><td>ai / ei</td><td>souvent « è »</td><td>maison, neige, lait</td></tr><tr><td>eu / œu</td><td>son arrondi, lèvres arrondies</td><td>deux, sœur, neuf</td></tr><tr><td>an / en</td><td>voyelle nasale</td><td>dans, enfant, vendredi</td></tr><tr><td>on</td><td>voyelle nasale</td><td>nom, bon, maison</td></tr><tr><td>in / ain</td><td>voyelle nasale</td><td>matin, pain, cinq</td></tr></tbody></table>
+<tr><td>oi</td><td>« wa »</td><td>moi, trois, soir</td></tr><tr><td>au / eau</td><td>« o »</td><td>auto, bateau, beau</td></tr><tr><td>ai / ei</td><td>souvent « è »</td><td>maison, neige, lait</td></tr><tr><td>eu / œu</td><td>son arrondi, lèvres arrondies</td><td>deux, sœur, neuf</td></tr><tr><td>an / en</td><td>voyelle nasale</td><td>dans, enfant, vendredi</td></tr><tr><td>on</td><td>voyelle nasale</td><td>nom, bon, maison</td></tr><tr><td>in / ain</td><td>voyelle nasale</td><td>matin, pain, cinq</td></tr></tbody></table>
 <p>Pour les voyelles nasales, l'air passe aussi par le nez. Ne prononcez pas systématiquement le « n » ou le « m » comme une consonne séparée : dans <em>bon</em>, par exemple, on entend un seul son nasal.</p>
 <p>Les accents sur les voyelles seront étudiés dans une leçon à part. Pour le moment, retenez que les accents font partie de l'orthographe et peuvent modifier la prononciation.</p>
-<h3>Exemples</h3><ul class="lesson-examples"><li>ou : vous – rouge – toujours</li><li>oi : moi – voiture – trois</li><li>eau : eau – bateau – cadeau</li><li>an : enfant – maman – blanc</li><li>on : bon – nom – garçon</li><li>in : matin – cinq – voisin</li></ul>
-<h3>Exercice · 16 questions</h3><ol class="question-list">
-<li>Écrivez les cinq voyelles principales du français.</li><li>Quelle combinaison de lettres entendez-vous dans le mot <em>voiture</em> : oi ou ou ?</li><li>Classez <em>vous, trois, bateau</em> selon les combinaisons ou, oi et eau.</li><li>Quelle combinaison produit le son « o » dans <em>cadeau</em> ?</li><li>Repérez la combinaison qui se répète dans <em>bonjour</em> et <em>toujours</em>.</li><li>Dans <em>maison</em>, quelle combinaison entend-on au début du mot ?</li><li>Classez <em>pain, bon, enfant</em> dans les familles in/ain, on et an/en.</li><li>Le mot <em>trois</em> contient-il la combinaison oi ou ai ?</li><li>Quel mot contient le son ou : <em>vous</em> ou <em>voix</em> ? Expliquez.</li><li>Choisissez le mot qui ne contient pas de voyelle nasale : <em>matin, bon, table</em>.</li><li>Dans <em>bateau</em>, prononce-t-on a et u séparément ?</li><li>Un apprenant prononce <em>moi</em> comme deux sons séparés « mo-i ». Que doit-il changer ?</li><li>Donnez un mot français contenant la combinaison eau.</li><li>Donnez un mot contenant oi et un autre contenant ou.</li><li>Expliquez avec vos mots pourquoi il est utile d'apprendre les combinaisons plutôt que de lire chaque lettre séparément.</li><li>Votre professeur prononce « pain », « pont » et « banc ». Identifiez la combinaison entendue dans chaque mot.</li>
-</ol>
+<h3>Exemples</h3><ul class="lesson-examples"><li>oi : moi – voiture – trois</li><li>eau : eau – bateau – cadeau</li><li>an : enfant – maman – blanc</li><li>on : bon – nom – garçon</li><li>in : matin – cinq – voisin</li></ul>
+<h3>Exercice · 5 questions de réflexion</h3><ol class="question-list"><li>Comparez les mots <em>moi</em>, <em>trois</em> et <em>voiture</em>. Quel son commun vous aide à les lire, et comment l'expliqueriez-vous à un débutant ?</li><li>Un apprenant lit <em>bateau</em> en prononçant chaque lettre séparément. Expliquez son erreur et montrez comment les lettres <em>eau</em> forment un seul son.</li><li>Vous entendez <em>pain</em>, <em>bon</em> et <em>enfant</em>. Classez leurs sons nasaux et décrivez ce que vous faites pour les prononcer.</li><li>Choisissez deux combinaisons étudiées dans cette leçon. Donnez deux mots pour chacune et expliquez comment la combinaison influence la prononciation.</li><li>Votre partenaire confond le son de <em>oi</em> avec celui d'une autre combinaison. Préparez une mini-explication avec trois exemples et une phrase pour l'aider à s'entraîner.</li></ol>
 <h3>Your Turn</h3><div class="competence"><strong>Dans une boutique :</strong> vous devez acheter trois objets dont les noms sont <em>un bateau</em> (sur une image), <em>un jouet rouge</em> et <em>une voiture</em>. Prononcez les mots clairement. Puis expliquez à un camarade quelles combinaisons de lettres l'ont aidé à reconnaître chaque mot.</div>
 </div></article>
 <hr class="lesson-divider">
@@ -84,9 +71,7 @@
 <p>En français, toutes les lettres écrites ne s'entendent pas toujours. Une consonne finale est souvent muette, mais il existe des exceptions. Il vaut mieux apprendre la prononciation des mots courants en les écoutant et en les répétant.</p>
 <ul><li>La lettre <strong>h</strong> ne se prononce généralement pas : <em>hôtel</em>, <em>homme</em>.</li><li>Le <strong>r</strong> français se forme à l'arrière de la bouche. Il ne faut pas le rouler comme en espagnol.</li><li>La consonne finale est souvent muette : <em>petit</em>, <em>grand</em>, <em>vous</em>. Mais elle se prononce dans certains mots : <em>avec</em>, <em>hiver</em>.</li><li>Dans certains groupes de mots, une consonne finale normalement muette se lie au mot suivant : <em>vous avez</em> se prononce avec un son « z » entre les deux mots. On appelle cela la liaison.</li></ul>
 <h3>Exemples</h3><ul class="lesson-examples"><li>salut – merci – pardon – maison</li><li>petit – grand – avec – hôtel</li><li>vous avez – les amis – un étudiant</li><li>bonjour – français – aujourd'hui</li></ul>
-<h3>Exercice · 16 questions</h3><ol class="question-list">
-<li>Dans le mot <em>hôtel</em>, prononce-t-on la lettre h ?</li><li>Dans <em>petit</em>, quelle lettre finale ne s'entend généralement pas ?</li><li>Quel mot a une consonne finale prononcée : <em>avec</em> ou <em>grand</em> ?</li><li>Quel son relie les deux mots dans <em>vous avez</em> ?</li><li>Expliquez pourquoi on ne doit pas prononcer chaque lettre de <em>bonjour</em> séparément.</li><li>Lisez à voix haute : <em>salut, merci, pardon</em>.</li><li>Repérez le mot qui commence par un h muet : <em>hôtel, table, maman</em>.</li><li>Dans <em>les amis</em>, quelle consonne se fait entendre à la liaison ?</li><li>Le mot <em>grand</em> se termine par un d écrit. Est-ce que ce d s'entend généralement seul à la fin du mot ?</li><li>Votre camarade prononce le r français en le roulant fortement. Donnez-lui un conseil simple.</li><li>Choisissez le groupe où l'on entend une liaison : <em>vous êtes</em> ou <em>la table</em>.</li><li>Écoutez trois mots prononcés par votre professeur et écrivez-les sans regarder le texte.</li><li>Lisez <em>un ami</em> puis <em>un livre</em>. Entendez-vous le même enchaînement ?</li><li>Donnez deux mots dans lesquels une lettre écrite ne se prononce pas.</li><li>Pourquoi faut-il écouter un mot avant de décider comment prononcer toutes ses lettres ?</li><li>Lisez la phrase : <em>Bonjour, vous avez un ami à Paris.</em> Faites attention aux sons et à l'enchaînement.</li>
-</ol>
+<h3>Exercice · 5 questions de réflexion</h3><ol class="question-list"><li>Comparez la prononciation finale de <em>petit</em>, <em>grand</em> et <em>avec</em>. Quelles lettres écrites entendez-vous réellement, et quelle règle pouvez-vous en déduire ?</li><li>Un apprenant prononce le <em>h</em> dans <em>hôtel</em> et roule fortement le <em>r</em> dans <em>Paris</em>. Identifiez les deux difficultés et proposez une correction pour chacune.</li><li>Expliquez ce qui change entre <em>vous</em> prononcé seul et <em>vous avez</em> dans une phrase. Construisez un autre exemple de liaison.</li><li>Vous devez lire « Bonjour, vous avez un ami à Paris ». Repérez les endroits où l'écriture ne correspond pas exactement aux sons et préparez une lecture naturelle.</li><li>Créez un court exercice oral pour un camarade : choisissez quatre mots contenant une lettre muette ou une liaison, faites-les prononcer, puis expliquez ses corrections.</li></ol>
 <h3>Your Turn</h3><div class="competence"><strong>Vous accueillez un visiteur :</strong> lisez à voix haute « Bonjour, vous avez un ami à Kampala ? » Puis répétez la phrase naturellement, sans découper chaque lettre. Votre partenaire note les mots qu'il reconnaît et vous indique les sons qu'il a entendus.</div>
 </div></article>
 <hr class="lesson-divider">
@@ -100,9 +85,7 @@
 <p>Pour donner son nom : <strong>Je m'appelle…</strong> Pour dire son origine : <strong>Je suis ougandais/ougandaise</strong> ou <strong>Je viens d'Ouganda</strong>. Pour demander le nom : <strong>Comment vous appelez-vous ?</strong> ou, avec un ami, <strong>Comment tu t'appelles ?</strong></p>
 <p>Les nationalités s'accordent : <em>ougandais</em> au masculin, <em>ougandaise</em> au féminin ; <em>canadien</em> au masculin, <em>canadienne</em> au féminin. Les noms de langues s'écrivent avec une minuscule : le français, l'anglais, l'espagnol.</p>
 <h3>Exemples</h3><ul class="lesson-examples"><li>Bonjour ! Comment allez-vous ? — Très bien, merci. Et vous ?</li><li>Salut ! Comment vas-tu ? — Ça va bien, merci. Et toi ?</li><li>Je m'appelle Amina. Je suis ougandaise.</li><li>Je viens d'Ouganda. Je parle anglais et un peu français.</li><li>Enchanté(e). — Merci beaucoup. — De rien.</li><li>Au revoir ! À bientôt ! Bonne journée !</li></ul>
-<h3>Exercice · 16 questions</h3><ol class="question-list">
-<li>Vous rencontrez votre professeur à 9 heures. Quelle salutation choisissez-vous ?</li><li>Vous quittez un ami après le déjeuner. Donnez une formule pour prendre congé.</li><li>Vous rencontrez une personne que vous ne connaissez pas. Choisissez entre tu et vous et expliquez votre choix.</li><li>Vous parlez à votre meilleur ami. Quelle forme utilisez-vous normalement : tu ou vous ?</li><li>Complétez : Je ___ appelle Daniel.</li><li>Complétez : Je viens ___ Ouganda.</li><li>Complétez : Elle est ougand___ .</li><li>Choisissez la bonne forme : Il est canadien / canadienne.</li><li>Choisissez la bonne forme : Elle est canadien / canadienne.</li><li>Quelle phrase demande le nom d'une personne poliment : « Comment tu t'appelles ? » ou « Comment vous appelez-vous ? »</li><li>Répondez à « Comment allez-vous ? » avec une réponse polie et une question en retour.</li><li>Corrigez la phrase : « Je suis Ouganda. »</li><li>Quelle est la bonne écriture : « le Français » ou « le français » quand on parle de la langue ?</li><li>Présentez une personne appelée Sarah en utilisant « elle s'appelle » et une nationalité.</li><li>Vous rencontrez un nouveau camarade le soir. Écrivez deux phrases pour commencer la conversation.</li><li>Expliquez la différence entre « Je suis ougandais(e) » et « Je viens d'Ouganda ».</li>
-</ol>
+<h3>Exercice · 5 questions de réflexion</h3><ol class="question-list"><li>Vous arrivez à un événement à 19 h et rencontrez une personne inconnue. Construisez une ouverture de conversation polie avec une salutation, une question et une présentation personnelle.</li><li>Présentez deux personnes : Amina, qui est ougandaise, et David, qui est canadien. Rédigez les deux présentations et expliquez les accords de nationalité.</li><li>Votre interlocuteur passe de <em>vous</em> à <em>tu</em>. Expliquez ce que cela change dans votre manière de lui répondre et écrivez une phrase adaptée à chaque situation.</li><li>Un nouvel étudiant dit « Je suis Ouganda » et « Je parle Français ». Corrigez les deux phrases et expliquez brièvement les corrections.</li><li>Imaginez une première rencontre lors d'un échange linguistique. Écrivez un dialogue de six répliques : saluer, demander le nom, demander l'origine, parler des langues et prendre congé poliment.</li></ol>
 <h3>Your Turn</h3><div class="competence"><strong>Première rencontre :</strong> vous participez à un échange linguistique. Saluez une personne que vous ne connaissez pas, demandez comment elle va, donnez votre nom et votre nationalité, demandez son nom et terminez poliment. Faites ensuite la même scène avec un ami en utilisant tu.</div>
 </div></article>
 <hr class="lesson-divider">
@@ -118,51 +101,57 @@
 <ul><li>Tu ne parles pas français ? — Si, je parle français !</li><li>Vous n'êtes pas étudiant ? — Si, je suis étudiant.</li></ul>
 <p>Retenez la différence : <strong>oui</strong> confirme une question positive ; <strong>non</strong> nie une question ; <strong>si</strong> contredit une question négative.</p>
 <h3>Exemples</h3><ul class="lesson-examples"><li>Tu aimes le café ? — Oui, j'aime le café.</li><li>Tu aimes le café ? — Non, je n'aime pas le café.</li><li>Tu ne viens pas demain ? — Si, je viens demain.</li><li>Vous ne comprenez pas ? — Si, je comprends.</li><li>Je ne parle pas espagnol. / Il n'est pas à Kampala.</li></ul>
-<h3>Exercice · 16 questions</h3><ol class="question-list">
-<li>Répondez positivement : « Tu parles français ? »</li><li>Répondez négativement : « Vous aimez le thé ? »</li><li>Répondez en contredisant la négation : « Tu ne viens pas en classe ? »</li><li>Complétez : Je ___ comprends ___.</li><li>Complétez : Je ___ aime pas le café.</li><li>Transformez en phrase négative : « Elle parle anglais. »</li><li>Transformez en phrase négative : « Nous sommes à Kampala. »</li><li>Choisissez entre oui et si : « Tu n'es pas étudiant ? » — « ___, je suis étudiant. »</li><li>Choisissez entre oui et non : « Tu aimes la musique ? » — « ___, je n'aime pas la musique. »</li><li>Expliquez pourquoi on ne répond pas normalement « oui » dans « Tu ne parles pas français ? — Si, je parle français. »</li><li>Corrigez : « Je pas comprends. »</li><li>Corrigez : « Elle ne parle français pas. »</li><li>Écrivez une question positive avec le verbe aimer, puis donnez une réponse négative.</li><li>Écrivez une question négative avec le verbe venir, puis répondez avec si.</li><li>Votre ami dit : « Tu n'as pas de stylo ? » Vous en avez un. Quelle réponse donnez-vous ?</li><li>Expliquez avec un exemple la différence entre oui, non et si.</li>
-</ol>
+<h3>Exercice · 5 questions de réflexion</h3><ol class="question-list"><li>Votre ami vous demande « Tu ne parles pas français ? » alors que vous apprenez le français depuis plusieurs mois. Rédigez une réponse naturelle avec <em>si</em> et ajoutez une précision.</li><li>Expliquez à un débutant comment construire une phrase négative avec <em>ne…pas</em>. Utilisez deux verbes différents pour illustrer votre explication.</li><li>Un apprenant écrit « Je pas comprends » et « Elle ne parle français pas ». Corrigez les deux phrases et expliquez la place de <em>ne</em> et de <em>pas</em>.</li><li>Imaginez une conversation où votre interlocuteur pose une question positive puis une question négative. Rédigez deux réponses qui montrent la différence entre <em>oui</em>, <em>non</em> et <em>si</em>.</li><li>Créez trois questions sur vos études, vos langues ou vos habitudes : une question positive, une question négative et une question négative à laquelle vous répondrez avec <em>si</em>.</li></ol>
 <h3>Your Turn</h3><div class="competence"><strong>Une conversation avant le cours :</strong> votre camarade vous pose quatre questions, dont deux questions positives et deux questions négatives, sur vos langues, vos études et vos habitudes. Répondez naturellement avec oui, non ou si. Dans au moins deux réponses, donnez une phrase complète et pas seulement un mot.</div>
 </div></article>
 <p class="track-next">→ Suite : <a href="track-2.html">Track 2 — Core Grammar</a></p>
 
 <script>
-(function(){
- const translations={
-  "Retour aux ressources":"Back to resources",
-  "L'alphabet et l'épellation":"The alphabet and spelling",
-  "Les voyelles et leurs combinaisons":"Vowels and vowel combinations",
-  "Lire et prononcer des mots simples":"Reading and pronouncing simple words",
-  "Saluer et se présenter":"Greeting and introducing yourself",
-  "Oui, non et si":"Yes, no and si",
-  "Objectif :":"Objective:",
-  "Explication":"Explanation",
-  "Exemples":"Examples",
-  "Exercice · 10 questions":"Exercise · 10 questions",
-  "Exercice · 16 questions":"Exercise · 16 questions",
-  "Épelez votre prénom lentement, puis demandez à la personne de répéter ce qu'elle a écrit.":"Spell your first name slowly, then ask the person to repeat what they have written.",
-  "L'alphabet français compte les mêmes 26 lettres que l'alphabet anglais, mais leurs noms ne se prononcent pas toujours de la même manière. Apprenez le nom de chaque lettre : on les utilise pour épeler un prénom, un nom de famille, une ville ou une adresse électronique.":"The French alphabet has the same 26 letters as the English alphabet, but their names are not always pronounced in the same way. Learn the name of each letter: we use them to spell a first name, surname, city or email address.",
-  "Pour épeler, dites simplement le nom des lettres l'une après l'autre. En cas de doute, vous pouvez demander : « Vous pouvez répéter, s'il vous plaît ? »":"To spell a word, simply say the name of each letter one after another. If you are unsure, you can ask: “Could you repeat that, please?”",
-  "Les voyelles sont a, e, i, o, u et parfois y. Les autres lettres de l'alphabet sont des consonnes. Une voyelle peut se prononcer seule, mais plusieurs combinaisons changent le son que l'on entend.":"The vowels are a, e, i, o, u and sometimes y. The other letters of the alphabet are consonants. A vowel can be pronounced on its own, but some letter combinations create a different sound.",
-  "À vous · Mise en situation":"Your Turn",
-  "Your Turn":"Your Turn"
- };
- let original=new Map();
- function collect(){
-  document.querySelectorAll("h1,h2,h3,p,a,th,td,li,.competence").forEach(el=>{
-   const fr=el.textContent.trim();
-   if(translations[fr]&&!original.has(el)) original.set(el,fr);
+(function () {
+  const dictionary = {
+    "Retour aux ressources": "Back to resources",
+    "L'alphabet et l'épellation": "The alphabet and spelling",
+    "Les voyelles et leurs combinaisons": "Vowels and vowel combinations",
+    "Lire et prononcer des mots simples": "Reading and pronouncing simple words",
+    "Saluer et se présenter": "Greeting and introducing yourself",
+    "Oui, non et si": "Yes, no and si",
+    "Objectif :": "Objective:",
+    "Explication": "Explanation",
+    "Exemples": "Examples",
+    "Exercice · 5 questions de réflexion": "Exercise · 5 reflection questions",
+    "Votre Turn": "Your Turn",
+    "Your Turn": "Your Turn",
+    "A place to learn and share French, simply and without taking ourselves too seriously.": "A place to learn and share French, simply and without taking ourselves too seriously."
+  };
+  const original = new Map();
+  let ready = false;
+  function register() {
+    if (ready) return;
+    document.querySelectorAll("h1,h2,h3,p,a,th,td,li,.competence").forEach((el) => {
+      if (el.closest(".alphabet-table") || el.hasAttribute("translate") && el.getAttribute("translate") === "no") return;
+      const french = el.textContent.trim();
+      if (dictionary[french]) original.set(el, { fr: french, en: dictionary[french] });
+    });
+    ready = true;
+  }
+  function apply(lang) {
+    register();
+    original.forEach((entry, el) => {
+      if (!el.isConnected || el.closest(".alphabet-table")) return;
+      el.textContent = lang === "en" ? entry.en : entry.fr;
+    });
+    const back = document.querySelector(".back-link");
+    if (back) back.textContent = lang === "en" ? "← Back to resources" : "← Retour aux ressources";
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    register();
+    apply(document.documentElement.dataset.lang === "en" ? "en" : "fr");
   });
- }
- document.addEventListener("DOMContentLoaded",collect);
- document.addEventListener("site-language-change",e=>{
-  if(!original.size) collect();
-  const en=e.detail?.lang==="en";
-  original.forEach((fr,el)=>{
-   if(el.isConnected) el.textContent=en?(translations[fr]||fr):fr;
+  document.addEventListener("site-language-change", (event) => {
+    apply(event.detail && event.detail.lang === "en" ? "en" : "fr");
   });
-  const back=document.querySelector(".back-link");
-  if(back) back.textContent=en?"← Back to resources":"← Retour aux ressources";
- });
 })();
 </script>
 <script src="lock.js"></script><script src="script.js"></script>
