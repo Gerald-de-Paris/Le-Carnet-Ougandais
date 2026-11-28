@@ -2245,27 +2245,4 @@ function initSiteLock() {
 document.addEventListener("DOMContentLoaded", initSiteLock);
 
 // Story audio uses the French story text only. Translation panels are never included.
-function initStoryListenButtons() {
-  if (!("speechSynthesis" in window)) return;
-  document.querySelectorAll(".story-block, .dialogue-text").forEach((block) => {
-    if (block.querySelector(":scope > .story-listen-btn")) return;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "listen-btn story-listen-btn";
-    button.textContent = "🔊 Écouter l’histoire";
-    button.addEventListener("click", () => {
-      window.speechSynthesis.cancel();
-      const key = block.getAttribute("data-i18n");
-      const frenchText = block.dataset.audioFr || (key && translations[key]?.fr) || block.textContent.trim();
-      block.dataset.audioFr = frenchText;
-      const utterance = new SpeechSynthesisUtterance(frenchText);
-      utterance.lang = "fr-FR";
-      utterance.rate = 0.9;
-      const voice = cachedVoices.find((item) => item.lang?.toLowerCase().startsWith("fr"));
-      if (voice) utterance.voice = voice;
-      window.speechSynthesis.speak(utterance);
-    });
-    block.prepend(button);
-  });
-}
-document.addEventListener("DOMContentLoaded", initStoryListenButtons);
+
