@@ -4,6 +4,8 @@
 // ============================================
 const translations = {
   nav_resources: { fr: "Ressources", en: "Resources" },
+  nav_piege: { fr: "Le Piège", en: "The Trap" },
+  nav_speaking: { fr: "Prendre la parole", en: "Prendre la Parole" },
   nav_bulletin: { fr: "Bulletin", en: "Bulletin" },
   nav_culture: { fr: "Culture", en: "Culture" },
   nav_about: { fr: "À propos", en: "About" },
@@ -14,8 +16,8 @@ const translations = {
   hero_title_2: { fr: "carnet", en: "notebook" },
   hero_title_3: { fr: "de classe", en: "of lessons" },
   hero_sub: {
-    fr: "Des ressources pour apprendre le français et un carnet de voyage consacré à la culture ougandaise, avec des photos, des histoires et bientôt des vidéos.",
-    en: "Resources for learning French and a travel notebook about Ugandan culture, with photos, stories, and soon videos."
+    fr: "Des ressources pour apprendre le français et un carnet de voyage consacré à la culture ougandaise, avec des photos, des histoires et des vidéos.",
+    en: "Resources for learning French and a travel notebook about Ugandan culture, with photos, stories, and videos."
   },
   hero_cta_resources: { fr: "Voir les ressources", en: "See the resources" },
   hero_cta_culture: { fr: "Découvrir la culture", en: "Explore the culture" },
@@ -633,16 +635,16 @@ const translations = {
   t4_11_tryit: { fr: "Écrivez « Ma semaine » en 6-8 phrases, en utilisant au moins le présent, le passé composé, l'imparfait et le futur (proche ou simple).", en: "Write \"Ma semaine\" in 6-8 sentences, using at least the present, passé composé, imparfait, and future (near or simple)." },
 
   about_eyebrow: { fr: "Un peu plus sur moi", en: "A little about me" },
-  about_title: { fr: "À propos", en: "About" },
+  about_title: { fr: "Gérald de Paris", en: "Gérald de Paris" },
   about_text: {
-    fr: "Passionné(e) de français basé(e) à Kampala. Ici, on m'appelle « L'Affaires Étrangères », un clin d'œil à Gerald de Paris, mon nom de plume pour ce carnet.",
-    en: "A French enthusiast based in Kampala. Around here, people call me \"The Foreign Affairs Guy\", a nod to Gerald de Paris, my pen name for this notebook."
+    fr: "Passionné de français basé à Kampala. Ici, on m'appelle le « French Affairs Guy ». Gérald de Paris est mon nom de plume pour ce carnet.",
+    en: "A French enthusiast based in Kampala. Around here, people call me the “French Affairs Guy”. Gérald de Paris is my pen name for this notebook."
   },
-  about_ph_photo: { fr: "Votre photo ici", en: "Your photo here" },
+  about_ph_photo: { fr: "Portrait à ajouter", en: "Portrait to be added" },
 
   footer_title: { fr: "Le Carnet Ougandais", en: "Le Carnet Ougandais" },
-  footer_tagline: { fr: "Français & culture, depuis Kampala.", en: "French & culture, from Kampala." },
-  footer_fine: { fr: "Préparé par Gerald de Paris, alias L'Affaires Étrangères.", en: "Prepared by Gerald de Paris, aka The Foreign Affairs Guy." },
+  footer_tagline: { fr: "Ouganda local. Français. Culture. Depuis Kampala.", en: "Local Uganda. French. Culture. From Kampala." },
+  footer_fine: { fr: "Un carnet signé Gérald de Paris.", en: "A notebook by Gérald de Paris." },
 
   lock_title: { fr: "Pas de cours pour le moment", en: "No Class at the Moment" },
   lock_text: {
