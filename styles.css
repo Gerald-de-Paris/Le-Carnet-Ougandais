@@ -1283,3 +1283,50 @@ body{background:var(--parchment);color:var(--ink);font-size:16px;letter-spacing:
 .section--about .about-content p,
 .section--about .about-content .section-title { color:#26372f; }
 .section--about .about-content .eyebrow { color:#873d2b; }
+
+
+/* High-contrast dark panels: preserve white typography on Bulletin and About */
+html body main section#bulletin.section--bulletin {
+  background: #17372c !important;
+  color: #fffdf8 !important;
+  border-color: rgba(255,253,248,.16) !important;
+}
+html body main section#bulletin.section--bulletin .bulletin-title,
+html body main section#bulletin.section--bulletin .bulletin-lede,
+html body main section#bulletin.section--bulletin .bulletin-status,
+html body main section#bulletin.section--bulletin .bulletin-archive-toggle,
+html body main section#bulletin.section--bulletin .bulletin-eyebrow {
+  color: #fffdf8 !important;
+}
+html body main section#bulletin.section--bulletin .bulletin-eyebrow { color:#edcf8d !important; }
+html body main section#bulletin.section--bulletin .bulletin-status {
+  background: rgba(255,253,248,.10) !important;
+  border-color: rgba(255,253,248,.35) !important;
+}
+html body main section#bulletin.section--bulletin .featured-bulletin-card,
+html body main section#bulletin.section--bulletin .bulletin-card {
+  background: #24483a !important;
+  color: #fffdf8 !important;
+  border-color: rgba(255,253,248,.22) !important;
+}
+html body main section#bulletin.section--bulletin .featured-bulletin-card h3,
+html body main section#bulletin.section--bulletin .bulletin-card h3,
+html body main section#bulletin.section--bulletin .bulletin-card p,
+html body main section#bulletin.section--bulletin .bulletin-card time,
+html body main section#bulletin.section--bulletin .bulletin-details summary,
+html body main section#bulletin.section--bulletin .bulletin-body-text {
+  color: #fffdf8 !important;
+}
+html body main section#bulletin.section--bulletin .bulletin-meta { color:#edcf8d !important; }
+html body main section#apropos.section--about {
+  background: #17372c !important;
+  color: #fffdf8 !important;
+}
+html body main section#apropos.section--about .about-content,
+html body main section#apropos.section--about .about-content p,
+html body main section#apropos.section--about .about-content .section-title {
+  color: #fffdf8 !important;
+}
+html body main section#apropos.section--about .about-content .eyebrow {
+  color: #edcf8d !important;
+}
