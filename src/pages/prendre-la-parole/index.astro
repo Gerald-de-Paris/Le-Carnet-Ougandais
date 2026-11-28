@@ -2,16 +2,17 @@
 const episodes = [
   {
     volume: "I",
+    videoFile: "prendre-la-parole-vol-i.mp4",
     title: "L'heure et le temps",
     subtitle: "Time and everyday conversations",
     hook: "Time is something we all talk about. Why not learn to talk about it in French?",
     caption: "From asking the time to making plans, everyday conversations begin with simple expressions. Start with the basics. Build your confidence.",
     prompt: "🎧 Watch. Listen. Repeat.",
     expressions: [],
-    note: "The original Vol. I video and expressions will be added by the editor."
   },
   {
     volume: "II",
+    videoFile: "prendre-la-parole-vol-ii.mp4",
     title: "Au restaurant",
     subtitle: "At the restaurant",
     hook: "The next time you walk into a French restaurant, let the menu be the only unfamiliar thing.",
@@ -27,6 +28,7 @@ const episodes = [
   },
   {
     volume: "III",
+    videoFile: "prendre-la-parole-vol-iii.mp4",
     title: "Faire du shopping",
     subtitle: "Shopping for clothes",
     hook: "Good style is one thing. Knowing how to talk about it in French is another.",
@@ -43,6 +45,7 @@ const episodes = [
   },
   {
     volume: "IV",
+    videoFile: "prendre-la-parole-vol-iv.mp4",
     title: "Les vêtements",
     subtitle: "Describing clothes and outfits",
     hook: "Sometimes, the right words complete the outfit.",
@@ -57,6 +60,7 @@ const episodes = [
   },
   {
     volume: "V",
+    videoFile: "prendre-la-parole-vol-v.mp4",
     title: "L’argent et le paiement",
     subtitle: "Money and payments",
     hook: "Money talks. Make sure you can join the conversation.",
@@ -73,6 +77,7 @@ const episodes = [
   },
   {
     volume: "VI",
+    videoFile: "prendre-la-parole-vol-vi.mp4",
     title: "Les compliments",
     subtitle: "Complimenting someone",
     hook: "A genuine compliment can change someone’s day. In French, it can sound even better.",
@@ -168,10 +173,10 @@ const episodes = [
       <div class="pl-list">
         {episodes.map((episode) => (
           <article class="pl-card" id={`volume-${episode.volume}`}>
-            <div class="pl-media" data-video-slot={episode.volume}>
+            <div class="pl-media" data-video-slot={episode.volume} data-video-src={`/videos/${episode.videoFile}`} data-video-label={`Prendre la Parole, volume ${episode.volume}: ${episode.title}`}>
               <div class="pl-media-mark" aria-hidden="true">▶</div>
-              <strong>Vol. {episode.volume} · Video coming soon</strong>
-              <span>Video slot reserved. The club editor can add the original episode here.</span>
+              <strong>Vol. {episode.volume} · Video slot</strong>
+              <span>Upload <code>{episode.videoFile}</code> to <code>public/videos/</code> and it will appear here after deployment.</span>
             </div>
             <div class="pl-content">
               <span class="pl-volume">Prendre la Parole · Vol. {episode.volume}</span>
@@ -201,5 +206,28 @@ const episodes = [
       Original concept by Robert Tumusiime. <em>Le français, notre fierté.</em> 🇫🇷
     </div>
   </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-video-src]").forEach(async (slot) => {
+        const src = slot.getAttribute("data-video-src");
+        if (!src) return;
+        try {
+          const response = await fetch(src, { method: "HEAD", cache: "no-store" });
+          const contentType = response.headers.get("content-type") || "";
+          if (!response.ok || !contentType.toLowerCase().startsWith("video/")) return;
+          const player = document.createElement("video");
+          player.className = "pl-video";
+          player.controls = true;
+          player.preload = "metadata";
+          player.playsInline = true;
+          player.setAttribute("aria-label", slot.getAttribute("data-video-label") || "Prendre la Parole video");
+          player.src = src;
+          slot.replaceChildren(player);
+        } catch {
+          // Keep the upload instructions visible until the video is deployed.
+        }
+      });
+    });
+  </script>
 </body>
 </html>

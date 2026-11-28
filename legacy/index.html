@@ -44,6 +44,7 @@
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
       <a href="#ressources" data-i18n="nav_resources">Ressources</a>
+      <a href="#piege" data-i18n="nav_piege">Le Piège</a>
       <a href="#bulletin" data-i18n="nav_bulletin">Bulletin</a>
       <a href="#culture" data-i18n="nav_culture">Culture</a>
       <a href="/prendre-la-parole/" data-i18n="nav_speaking">Prendre la parole</a>
@@ -60,49 +61,54 @@
 <div class="textile-strip" aria-hidden="true"></div>
 
 <main id="top">
-
-  <!-- HERO -->
-  <section class="hero">
+<!-- EDITORIAL COVER -->
+  <section class="hero" aria-labelledby="home-title">
     <div class="wrap hero-inner">
-      <p class="eyebrow" data-i18n="hero_eyebrow">Un carnet vivant entre le français et l’Ouganda</p>
-      <h1 class="hero-title">
-        <span data-i18n="hero_title_1">Bienvenue dans mon</span>
-        <em data-i18n="hero_title_2">carnet</em>
-        <span data-i18n="hero_title_3">de classe</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero_sub">Apprendre le français, découvrir l’Ouganda, rencontrer des idées. Des leçons pensées pour la vraie vie et des histoires qui donnent envie de regarder le pays autrement.</p>
-      <div class="hero-actions">
-        <a href="#ressources" class="btn btn-primary" data-i18n="hero_cta_resources">Voir les ressources</a>
-        <a href="#culture" class="btn btn-ghost" data-i18n="hero_cta_culture">Découvrir la culture</a>
-      <a href="#piege" class="btn btn-piege">Le Piège du Carnet <span aria-hidden="true">↗</span></a>
-      <a href="/prendre-la-parole/" class="btn btn-ghost" data-i18n="hero_cta_speaking">Prendre la parole 🇫🇷</a>
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero_eyebrow">French lessons from Kampala</p>
+        <h1 class="hero-title" id="home-title">
+          <span data-i18n="hero_title_1">Welcome to my</span>
+          <em data-i18n="hero_title_2">notebook</em>
+          <span data-i18n="hero_title_3">of lessons</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">Resources for learning French and a travel notebook about Ugandan culture, with photos, stories, and videos.</p>
+        <div class="hero-actions">
+          <a href="#ressources" class="btn btn-primary" data-i18n="hero_cta_resources">See the resources</a>
+          <a href="#culture" class="btn btn-ghost" data-i18n="hero_cta_culture">Explore the culture</a>
+        </div>
+        <div class="hero-side-links">
+          <a href="#piege" data-fr="Le Piège du Carnet ↗" data-en="Le Piège du Carnet ↗">Le Piège du Carnet ↗</a>
+          <span aria-hidden="true">·</span>
+          <a href="/prendre-la-parole/" data-fr="Prendre la Parole 🇫🇷" data-en="Prendre la Parole 🇫🇷">Prendre la Parole 🇫🇷</a>
+        </div>
+        <p class="hero-byline"><span data-fr="Un carnet signé" data-en="A notebook by">Un carnet signé</span> <strong>Gérald de Paris</strong></p>
       </div>
+      <figure class="hero-art">
+        <div class="hero-art-frame">
+          <img src="/images/culture-1.jpg" alt="Uganda seen through the Culture Notebook" fetchpriority="high">
+          <span class="hero-art-index">KAMPALA · UGANDA</span>
+          <span class="hero-art-seal" aria-hidden="true">LE<br>CARNET<br>OUGANDAIS</span>
+        </div>
+        <figcaption>
+          <span data-fr="Le français, l’Ouganda et les histoires qui nous rapprochent." data-en="French, Uganda, and the stories that bring us closer.">Le français, l’Ouganda et les histoires qui nous rapprochent.</span>
+          <span class="hero-art-issue">01 / LE CARNET</span>
+        </figcaption>
+      </figure>
     </div>
     <div class="hero-divider" aria-hidden="true">
       <svg viewBox="0 0 800 24" preserveAspectRatio="none"><path d="M0,12 Q20,2 40,12 T80,12 T120,12 T160,12 T200,12 T240,12 T280,12 T320,12 T360,12 T400,12 T440,12 T480,12 T520,12 T560,12 T600,12 T640,12 T680,12 T720,12 T760,12 T800,12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     </div>
-  </section>
-
-  <!-- LE PIÈGE DU CARNET: linked interactive challenge collection -->
-  <section id="piege" class="section section--piege" aria-labelledby="piege-title">
-    <div class="wrap piege-inner">
-      <div class="piege-copy">
-        <h2 id="piege-title" class="section-title">Le Piège <em>du Carnet</em></h2>
-        <p class="piege-kicker" data-fr="Vous pensez maîtriser le français ?" data-en="Think you have French figured out?">Vous pensez maîtriser le français ?</p>
-        <p class="section-lede" data-fr="Un mot familier. Une petite subtilité. Et tout change." data-en="A familiar word. A tiny detail. And everything changes.">Un mot familier. Une petite subtilité. Et tout change.</p>
-        <p class="piege-description" data-fr="Les pièges sont ici. Choisissez une série, faites confiance à votre instinct, puis découvrez les petites subtilités qui changent tout." data-en="The traps are here. Choose a series, trust your instincts, and discover the little details that change everything.">Les pièges sont ici. Choisissez une série, faites confiance à votre instinct, puis découvrez les petites subtilités qui changent tout.</p>
-        <a class="piege-launch" href="/piege-du-carnet/" data-fr="Les pièges sont ici — À vous de jouer →" data-en="The traps are here — Play now →">Les pièges sont ici — À vous de jouer →</a>
-      </div>
-      <div class="piege-aside" aria-hidden="true">
-        <span class="piege-index">5 SÉRIES</span>
-        <span class="piege-mark">?</span>
-        <span class="piege-aside-note">REAL FRENCH. SNEAKY TRAPS.</span>
-      </div>
+    <div class="hero-bottomline wrap">
+      <span data-fr="APPRENDRE" data-en="LEARN">APPRENDRE</span><span aria-hidden="true">✳</span>
+      <span data-fr="DÉCOUVRIR" data-en="DISCOVER">DÉCOUVRIR</span><span aria-hidden="true">✳</span>
+      <span data-fr="PARTAGER" data-en="SHARE">PARTAGER</span>
+      <span class="hero-bottomline-note" data-fr="FRANÇAIS & CULTURE · DEPUIS KAMPALA" data-en="FRENCH & CULTURE · FROM KAMPALA">FRANÇAIS & CULTURE · DEPUIS KAMPALA</span>
     </div>
   </section>
 
-  <!-- RESOURCES -->
-  <section id="ressources" class="section">
+  <!-- LE PIÈGE DU CARNET: linked interactive challenge collection -->
+<!-- French learning -->
+<section id="ressources" class="section">
     <div class="wrap">
       <p class="eyebrow" data-i18n="res_eyebrow">Juste passionné</p>
       <h2 class="section-title" data-i18n="res_title">Ressources de français</h2>
@@ -179,7 +185,46 @@
   </section>
 
   <!-- LE BAGUETTE BULLETIN -->
-  <section id="bulletin" class="section section--bulletin" aria-labelledby="bulletin-title">
+<!-- Speaking series -->
+<section id="parole" class="section section--speaking">
+  <div class="wrap speaking-inner">
+    <div class="speaking-art" aria-hidden="true">
+      <span class="speaking-art-kicker" data-fr="SIX VOLUMES · FRANÇAIS VIVANT" data-en="SIX VOLUMES · EVERYDAY FRENCH">SIX VOLUMES · FRANÇAIS VIVANT</span>
+      <div class="speaking-art-title">Prendre<br><em>la Parole</em></div>
+      <div class="speaking-art-sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="speaking-art-volume">I — VI</span><span class="speaking-art-flag">🇫🇷</span>
+    </div>
+    <div class="speaking-copy">
+      <p class="eyebrow" data-fr="Le français prend la parole" data-en="French finds its voice">Le français prend la parole</p>
+      <h2 class="section-title">Prendre la Parole</h2>
+      <p class="speaking-quote" data-fr="Le français ne s’apprend pas seulement. Il se parle." data-en="French isn't just learned. It's spoken.">Le français ne s’apprend pas seulement. Il se parle.</p>
+      <p class="speaking-description" data-fr="Six volumes pour faire entrer le français dans la vie quotidienne : parler de l’heure, commander au restaurant, faire du shopping, décrire une tenue, parler d’argent et faire des compliments." data-en="Six volumes bringing French into everyday life: talking about time, ordering at a restaurant, shopping, describing outfits, talking about money and giving compliments.">Six volumes pour faire entrer le français dans la vie quotidienne : parler de l’heure, commander au restaurant, faire du shopping, décrire une tenue, parler d’argent et faire des compliments.</p>
+      <div class="speaking-topics"><span data-fr="L’heure & le temps" data-en="Time & plans">L’heure & le temps</span><span data-fr="Au restaurant" data-en="At the restaurant">Au restaurant</span><span data-fr="Shopping" data-en="Shopping">Shopping</span><span data-fr="Les vêtements" data-en="Clothing">Les vêtements</span><span data-fr="L’argent" data-en="Money">L’argent</span><span data-fr="Les compliments" data-en="Compliments">Les compliments</span></div>
+      <a class="speaking-link" href="/prendre-la-parole/" data-fr="Découvrir les six volumes →" data-en="Explore the six volumes →">Découvrir les six volumes →</a>
+    </div>
+  </div>
+</section>
+<!-- Daily French trap -->
+<section id="piege" class="section section--piege" aria-labelledby="piege-title">
+    <div class="wrap piege-inner">
+      <div class="piege-copy">
+        <h2 id="piege-title" class="section-title">Le Piège <em>du Carnet</em></h2>
+        <p class="piege-kicker" data-fr="Vous pensez maîtriser le français ?" data-en="Think you have French figured out?">Vous pensez maîtriser le français ?</p>
+        <p class="section-lede" data-fr="Un mot familier. Une petite subtilité. Et tout change." data-en="A familiar word. A tiny detail. And everything changes.">Un mot familier. Une petite subtilité. Et tout change.</p>
+        <p class="piege-description" data-fr="Les pièges sont ici. Choisissez une série, faites confiance à votre instinct, puis découvrez les petites subtilités qui changent tout." data-en="The traps are here. Choose a series, trust your instincts, and discover the little details that change everything.">Les pièges sont ici. Choisissez une série, faites confiance à votre instinct, puis découvrez les petites subtilités qui changent tout.</p>
+        <a class="piege-launch" href="/piege-du-carnet/" data-fr="Les pièges sont ici — À vous de jouer →" data-en="The traps are here — Play now →">Les pièges sont ici — À vous de jouer →</a>
+      </div>
+      <div class="piege-aside" aria-hidden="true">
+        <span class="piege-index">5 SÉRIES</span>
+        <span class="piege-mark">?</span>
+        <span class="piege-aside-note">REAL FRENCH. SNEAKY TRAPS.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+<!-- Bulletin -->
+<section id="bulletin" class="section section--bulletin" aria-labelledby="bulletin-title">
     <div class="wrap">
       <div class="bulletin-heading">
         <div>
@@ -189,7 +234,18 @@
         <span class="bulletin-cafe-mark" aria-hidden="true">🥖 <span>☕</span></span>
       </div>
       <p class="section-lede bulletin-lede">Short French lessons, language hacks and observations you can actually use. Spicier than a café au lait — and a new issue every week.</p>
-      <p class="french-nuggets-home-link"><a href="/french-nuggets/">Explore French Nuggets →</a></p>
+      <div class="bulletin-series-nav">
+  <a class="bulletin-series-card" href="/french-nuggets/">
+    <span class="bulletin-series-number">01 / FRENCH NUGGETS</span><strong>French Nuggets</strong>
+    <span data-fr="Des leçons courtes, des astuces de langue et des détails à retenir." data-en="Short French lessons, language hacks and details worth remembering.">Des leçons courtes, des astuces de langue et des détails à retenir.</span>
+    <em data-fr="Explorer les Nuggets →" data-en="Explore French Nuggets →">Explorer les Nuggets →</em>
+  </a>
+  <a class="bulletin-series-card" href="#featuredBulletin">
+    <span class="bulletin-series-number">02 / LE BULLETIN</span><strong>Le Baguette Bulletin</strong>
+    <span data-fr="Retrouvez la publication du moment et les anciens numéros." data-en="Read the latest issue and browse previous editions.">Retrouvez la publication du moment et les anciens numéros.</span>
+    <em data-fr="Lire le dernier numéro →" data-en="Read the latest issue →">Lire le dernier numéro →</em>
+  </a>
+</div>
       <p id="bulletinStatus" class="bulletin-status" aria-live="polite"></p>
       <div id="featuredBulletin" class="featured-bulletin" aria-label="Latest bulletin"></div>
       <button id="bulletinArchiveToggle" class="bulletin-archive-toggle" type="button" aria-expanded="false" aria-controls="bulletinArchive">Browse all bulletins →</button>
@@ -200,25 +256,20 @@
   </section>
 
   <!-- CULTURE -->
-  <section id="culture" class="section section--culture">
+<!-- Ugandan culture -->
+<section id="culture" class="section section--culture">
     <div class="wrap">
       <p class="eyebrow" data-i18n="culture_eyebrow">Le carnet culturel</p>
       <h2 class="section-title" data-i18n="culture_title">Culture ougandaise</h2>
       <p class="section-lede" data-i18n="culture_lede">L’Ouganda ne tient pas dans une carte postale. Il se raconte par ses voix, ses gestes, ses lieux et ses contradictions. Choisissez une porte et prenez le temps d’entrer.</p>
 
-      <div class="category-grid">
-        <button class="category-card" data-category="culture">
-          <span class="category-icon" aria-hidden="true">🏠</span>
-          <span class="category-name" data-i18n="cat_culture_name">Culture</span>
-        </button>
-        <button class="category-card" data-category="voyages">
-          <span class="category-icon" aria-hidden="true">🗺️</span>
-          <span class="category-name" data-i18n="cat_voyages_name">Voyages</span>
-        </button>
-        <button class="category-card" data-category="tradition">
-          <span class="category-icon" aria-hidden="true">🌿</span>
-          <span class="category-name" data-i18n="cat_tradition_name">Tradition</span>
-        </button>
+      <div class="culture-feature-grid"><button class="category-card category-card--feature" data-category="culture" style="--category-image:url('/images/culture-2.jpg')"><span class="category-feature-top"><span>🏠</span><span class="category-feature-arrow" aria-hidden="true">↗</span></span><span class="category-name" data-i18n="cat_culture_name">Culture</span><span class="category-feature-note" data-fr="Les visages, les voix et la vie quotidienne" data-en="People, voices and everyday life">Les visages, les voix et la vie quotidienne</span></button>
+<button class="category-card category-card--feature" data-category="voyages" style="--category-image:url('/images/voyages-1.jpg')"><span class="category-feature-top"><span>🗺️</span><span class="category-feature-arrow" aria-hidden="true">↗</span></span><span class="category-name" data-i18n="cat_voyages_name">Voyages</span><span class="category-feature-note" data-fr="Des lieux à parcourir et à raconter" data-en="Places to explore and stories to tell">Des lieux à parcourir et à raconter</span></button>
+<button class="category-card category-card--feature" data-category="tradition" style="--category-image:url('/images/tradition-1.jpg')"><span class="category-feature-top"><span>🌿</span><span class="category-feature-arrow" aria-hidden="true">↗</span></span><span class="category-name" data-i18n="cat_tradition_name">Tradition</span><span class="category-feature-note" data-fr="Les gestes et les savoir-faire transmis" data-en="Practices and knowledge passed on">Les gestes et les savoir-faire transmis</span></button></div>
+<div class="category-grid">
+        
+        
+        
         <button class="category-card" data-category="celebration">
           <span class="category-icon" aria-hidden="true">🎉</span>
           <span class="category-name" data-i18n="cat_celebration_name">Célébration</span>
@@ -261,32 +312,31 @@
   </section>
 
   <!-- ABOUT -->
-  <section id="apropos" class="section section--about">
+<!-- Author -->
+<section id="apropos" class="section section--about">
     <div class="wrap about-inner">
-      <div class="about-photo placeholder-photo">
-        <span data-i18n="about_ph_photo">Votre photo ici</span>
-      </div>
+      <div class="about-photo author-portrait-placeholder" data-portrait-src="/images/gerald-de-paris.jpg" data-portrait-alt="Portrait de Gérald de Paris" aria-label="Author portrait placeholder"><span class="portrait-monogram" aria-hidden="true">GdP</span><span class="portrait-caption" data-fr="Portrait de l’auteur · à ajouter" data-en="Author portrait · to be added">Portrait de l’auteur · à ajouter</span></div>
       <div class="about-content">
         <p class="eyebrow" data-i18n="about_eyebrow">Un peu plus sur moi</p>
-        <h2 class="section-title" data-i18n="about_title">À propos</h2>
-        <p data-i18n="about_text">Je vis à Kampala et j’enseigne le français avec une conviction simple : une langue s’apprend mieux quand elle nous aide à rencontrer le monde. Ce carnet est mon espace pour partager des leçons, des histoires et des choses que l’Ouganda mérite qu’on regarde de près.</p>
+        <h2 class="section-title" data-i18n="about_title">Gérald de Paris</h2>
+        <p data-i18n="about_text">Passionné de français basé à Kampala. Ici, on m'appelle le « French Affairs Guy ». Gérald de Paris est mon nom de plume pour ce carnet.</p>
+        <p class="about-signature"><span data-fr="Derrière les leçons, les histoires et les découvertes :" data-en="Behind the lessons, stories and discoveries:">Derrière les leçons, les histoires et les découvertes :</span> <strong>Gérald de Paris.</strong></p>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer id="contact" class="site-footer">
   <div class="wrap footer-inner">
     <div>
       <p class="brand-name small" data-i18n="footer_title">Le Carnet Ougandais</p>
-      <p class="footer-tagline" data-i18n="footer_tagline">Français &amp; culture, depuis Kampala.</p>
+      <p class="footer-tagline" data-i18n="footer_tagline">L’Ouganda, le français et la culture — depuis Kampala.</p>
     </div>
     <div class="footer-contact">
       <a href="mailto:gerald.b.kairu@outlook.com">gerald.b.kairu@outlook.com</a>
     </div>
   </div>
-  <p class="footer-fine" data-i18n="footer_fine">Site conçu et déployé avec GitHub &amp; Vercel.</p>
+  <p class="footer-fine" data-i18n="footer_fine">Un carnet signé Gérald de Paris.</p>
 </footer>
 
 <script src="lock.js"></script>
