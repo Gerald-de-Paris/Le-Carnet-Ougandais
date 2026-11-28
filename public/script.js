@@ -915,6 +915,33 @@ function splitIntoConceptCards(el, text) {
   `).join("");
 }
 
+
+function initAuthorPortrait() {
+  const slot = document.querySelector("[data-portrait-src]");
+  if (!slot || slot.dataset.portraitChecked === "true") return;
+  slot.dataset.portraitChecked = "true";
+  const src = slot.getAttribute("data-portrait-src");
+  if (!src) return;
+
+  fetch(src, { method: "HEAD", cache: "no-store" })
+    .then((response) => {
+      const contentType = response.headers.get("content-type") || "";
+      if (!response.ok || !contentType.toLowerCase().startsWith("image/")) return;
+      const image = document.createElement("img");
+      image.className = "author-portrait-image";
+      image.src = src;
+      image.alt = slot.getAttribute("data-portrait-alt") || "Author portrait";
+      image.loading = "lazy";
+      image.decoding = "async";
+      slot.replaceChildren(image);
+    })
+    .catch(() => {
+      // Keep the designed monogram placeholder until the portrait is uploaded.
+    });
+}
+
+document.addEventListener("DOMContentLoaded", initAuthorPortrait);
+
 function applyLanguage(lang) {
   document.documentElement.setAttribute("data-lang", lang);
   document.documentElement.setAttribute("lang", lang);
