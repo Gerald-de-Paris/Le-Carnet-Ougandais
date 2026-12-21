@@ -1330,3 +1330,145 @@ html body main section#apropos.section--about .about-content .section-title {
 html body main section#apropos.section--about .about-content .eyebrow {
   color: #edcf8d !important;
 }
+
+/* Foundation Track 1 — reference cards and responsive tables */
+.vowel-letter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.vowel-letter-grid>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:15px 6px;background:#f1ece2;border:1px solid rgba(23,37,31,.09);border-radius:8px}
+.vowel-letter-grid strong{font-family:var(--display);font-size:2rem;color:#203d31}.vowel-letter-grid span{font-size:.8rem;color:var(--ink-soft);text-align:center}
+.accent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.accent-card{display:flex;flex-direction:column;gap:5px;padding:17px;background:#f1ece2;border:1px solid rgba(23,37,31,.08);border-radius:8px;min-width:0}
+.accent-card>strong{font-family:var(--display);font-size:2.25rem;line-height:1;color:#203d31}.accent-card>b{font-size:.9rem;color:#203d31}.accent-card>span{font-size:.9rem;line-height:1.5}.accent-card>small{font-size:.8rem;line-height:1.5;color:var(--ink-soft)}.accent-card:last-child{grid-column:1/-1}
+.reference-table-wrap{width:100%;overflow-x:auto;margin:16px 0 24px;border-radius:8px;-webkit-overflow-scrolling:touch}.reference-table-wrap .conj-table{min-width:360px;margin:0}
+@media(max-width:600px){.vowel-letter-grid{gap:6px}.vowel-letter-grid>div{padding:12px 3px}.vowel-letter-grid strong{font-size:1.6rem}.vowel-letter-grid span{font-size:.7rem}.accent-grid{grid-template-columns:1fr}.accent-card:last-child{grid-column:auto}}
+
+
+/* Fine layout correction for Foundation 1.2 accents and 1.4 question words */
+.accent-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:14px!important;margin:20px 0 24px!important}
+.accent-grid .accent-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:9px!important;min-width:0!important;width:100%!important;padding:18px 20px!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.accent-grid .accent-card>strong{display:block!important;position:static!important;margin:0 0 2px!important;font-size:2.35rem!important;line-height:1.15!important}
+.accent-grid .accent-card>b{display:block!important;position:static!important;margin:0!important;font-size:1rem!important;line-height:1.4!important}
+.accent-grid .accent-card>span{display:block!important;position:static!important;margin:0!important;font-size:.95rem!important;line-height:1.55!important}
+.accent-grid .accent-card>small{display:block!important;position:static!important;margin:0!important;font-size:.82rem!important;line-height:1.55!important;white-space:normal!important}
+.accent-grid .accent-card:last-child{grid-column:1/-1!important}
+.question-word-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:18px 0 24px!important}
+.question-word-grid>section{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:7px!important;min-width:0!important;padding:17px 16px!important;box-sizing:border-box!important;background:#f1ece2!important;border:1px solid rgba(23,37,31,.08)!important;border-radius:8px!important}
+.question-word-grid>section h4{display:block!important;margin:0!important;font-size:1.02rem!important;line-height:1.4!important;color:#203d31!important}
+.question-word-grid>section p{display:block!important;margin:0!important;font-size:.88rem!important;line-height:1.45!important;color:var(--ink-soft)!important}
+@media(max-width:760px){.question-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:430px){.accent-grid{grid-template-columns:1fr!important}.accent-grid .accent-card:last-child{grid-column:auto!important}.question-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.question-word-grid>section{padding:13px 12px!important}}
+
+
+/* Foundation Track 1 — final mobile-first layout for the three reference pages */
+#lecon-1-2 .accent-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;margin:20px 0 24px!important;align-items:stretch!important;
+}
+#lecon-1-2 .accent-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:space-between!important;gap:13px!important;min-width:0!important;
+  width:auto!important;padding:17px!important;box-sizing:border-box!important;
+  background:#f3efe6!important;border:1px solid rgba(32,61,49,.13)!important;
+  border-radius:12px!important;white-space:normal!important;overflow-wrap:normal!important;
+}
+#lecon-1-2 .accent-card-main{display:flex!important;align-items:center!important;gap:13px!important;min-width:0!important}
+#lecon-1-2 .accent-glyph{
+  display:grid!important;place-items:center!important;flex:0 0 52px!important;width:52px!important;height:52px!important;
+  border-radius:10px!important;background:#203d31!important;color:#fffdf8!important;
+  font-family:var(--display)!important;font-size:2rem!important;line-height:1!important;
+}
+#lecon-1-2 .accent-card-copy{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+#lecon-1-2 .accent-card-copy>b{display:block!important;margin:0!important;color:#203d31!important;font-size:.95rem!important;line-height:1.35!important}
+#lecon-1-2 .accent-examples{display:block!important;margin:0!important;color:var(--ink)!important;font-size:.88rem!important;line-height:1.45!important}
+#lecon-1-2 .accent-card>small{display:block!important;margin:0!important;padding-top:10px!important;border-top:1px solid rgba(32,61,49,.12)!important;color:var(--ink-soft)!important;font-size:.8rem!important;line-height:1.5!important;white-space:normal!important}
+#lecon-1-2 .accent-card:last-child{grid-column:1/-1!important;max-width:calc(50% - 7px)!important;justify-self:center!important;width:100%!important}
+#lecon-1-3 .phrase-bank{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px!important;margin:18px 0 22px!important;align-items:stretch!important;
+}
+#lecon-1-3 .phrase-group{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:11px!important;
+  min-width:0!important;margin:0!important;padding:16px!important;box-sizing:border-box!important;
+  background:#f3efe6!important;border:1px solid rgba(32,61,49,.12)!important;border-radius:12px!important;
+}
+#lecon-1-3 .phrase-group>h4{display:block!important;margin:0!important;padding-bottom:9px!important;border-bottom:1px solid rgba(32,61,49,.15)!important;color:#203d31!important;font-size:.98rem!important;line-height:1.35!important}
+#lecon-1-3 .phrase-list{display:flex!important;flex-wrap:wrap!important;gap:7px!important;align-items:flex-start!important}
+#lecon-1-3 .phrase-chip{
+  display:inline-flex!important;align-items:center!important;max-width:100%!important;padding:6px 9px!important;
+  border-radius:7px!important;background:#fffdf8!important;border:1px solid rgba(32,61,49,.10)!important;
+  color:#263a31!important;font-size:.83rem!important;line-height:1.4!important;white-space:normal!important;
+}
+#lecon-1-4 .question-word-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:11px!important;margin:18px 0 24px!important;
+}
+#lecon-1-4 .question-word-grid>article{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  gap:6px!important;min-width:0!important;min-height:112px!important;padding:14px!important;
+  box-sizing:border-box!important;background:#f3efe6!important;border:1px solid rgba(32,61,49,.12)!important;border-radius:11px!important;
+}
+#lecon-1-4 .question-index{display:block!important;color:#a7833e!important;font-size:.68rem!important;font-weight:700!important;letter-spacing:.08em!important}
+#lecon-1-4 .question-word-grid h4{display:block!important;margin:0!important;color:#203d31!important;font-size:.98rem!important;line-height:1.35!important}
+#lecon-1-4 .question-word-grid p{display:block!important;margin:0!important;color:var(--ink-soft)!important;font-size:.82rem!important;line-height:1.4!important}
+@media(max-width:540px){
+  #lecon-1-2 .accent-grid,#lecon-1-3 .phrase-bank{grid-template-columns:1fr!important}
+  #lecon-1-2 .accent-card:last-child{grid-column:auto!important;max-width:none!important;justify-self:stretch!important}
+  #lecon-1-4 .question-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #lecon-1-4 .question-word-grid>article{min-height:100px!important;padding:12px!important}
+}
+
+
+/* Track 1.3 and 1.4 — clear, structured reference tables */
+#lecon-1-3 .phrase-table-wrap{width:100%;overflow-x:auto;margin:18px 0 24px!important;-webkit-overflow-scrolling:touch}
+#lecon-1-3 .phrase-reference-table{display:table!important;width:100%!important;min-width:0!important;border-collapse:separate!important;border-spacing:0!important;table-layout:fixed!important;margin:0!important;background:#fffdf8!important;border:1px solid rgba(32,61,49,.16)!important;border-radius:12px!important;overflow:hidden!important}
+#lecon-1-3 .phrase-reference-table thead{display:table-header-group!important}
+#lecon-1-3 .phrase-reference-table tbody{display:table-row-group!important}
+#lecon-1-3 .phrase-reference-table tr{display:table-row!important}
+#lecon-1-3 .phrase-reference-table th,#lecon-1-3 .phrase-reference-table td{display:table-cell!important;vertical-align:top!important;padding:13px 14px!important;border-bottom:1px solid rgba(32,61,49,.11)!important;text-align:left!important;white-space:normal!important}
+#lecon-1-3 .phrase-reference-table thead th{background:#203d31!important;color:#fffdf8!important;font-size:.8rem!important;letter-spacing:.04em!important}
+#lecon-1-3 .phrase-reference-table tbody th{width:29%!important;background:#f2eee4!important;color:#203d31!important;font-size:.88rem!important;font-weight:700!important;line-height:1.4!important}
+#lecon-1-3 .phrase-reference-table tbody td{background:#fffdf8!important}
+#lecon-1-3 .phrase-table-items{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important}
+#lecon-1-3 .phrase-table-items>span{display:inline-block!important;padding:5px 9px!important;margin:0!important;border:1px solid rgba(32,61,49,.12)!important;border-radius:6px!important;background:#f6f3ec!important;color:#263a31!important;font-size:.82rem!important;line-height:1.4!important;white-space:normal!important}
+#lecon-1-3 .phrase-reference-table tr:last-child th,#lecon-1-3 .phrase-reference-table tr:last-child td{border-bottom:0!important}
+#lecon-1-4 .question-table-wrap{width:100%!important;overflow-x:auto!important;margin:18px 0 24px!important}
+#lecon-1-4 .question-reference-table{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:9px!important;margin:0!important}
+#lecon-1-4 .question-reference-table tr{display:table-row!important}
+#lecon-1-4 .question-reference-table td{display:table-cell!important;vertical-align:middle!important;width:25%!important;min-height:110px!important;height:112px!important;padding:13px 11px!important;background:#f2eee4!important;border:1px solid rgba(32,61,49,.13)!important;border-radius:10px!important;text-align:left!important;white-space:normal!important}
+#lecon-1-4 .question-reference-table td .question-index{display:block!important;margin-bottom:8px!important;color:#a7833e!important;font-size:.68rem!important;font-weight:700!important;letter-spacing:.08em!important}
+#lecon-1-4 .question-reference-table td strong{display:block!important;margin-bottom:5px!important;color:#203d31!important;font-size:.98rem!important;line-height:1.35!important}
+#lecon-1-4 .question-reference-table td>span:last-child{display:block!important;color:var(--ink-soft)!important;font-size:.82rem!important;line-height:1.4!important}
+@media(max-width:600px){
+ #lecon-1-3 .phrase-reference-table tbody th{width:31%!important;padding:11px 9px!important;font-size:.8rem!important}
+ #lecon-1-3 .phrase-reference-table tbody td{padding:10px 9px!important}
+ #lecon-1-3 .phrase-table-items{gap:6px!important}
+ #lecon-1-3 .phrase-table-items>span{font-size:.77rem!important;padding:5px 7px!important}
+ #lecon-1-4 .question-reference-table{border-spacing:5px!important}
+ #lecon-1-4 .question-reference-table td{height:100px!important;padding:10px 8px!important}
+ #lecon-1-4 .question-reference-table td strong{font-size:.86rem!important}
+ #lecon-1-4 .question-reference-table td>span:last-child{font-size:.74rem!important}
+}
+
+
+/* Definitive responsive layouts for Foundation lessons 1.3 and 1.4 */
+#lecon-1-3 .phrase-table{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:20px 0 26px!important;border:1px solid #ddd6c8!important;border-radius:12px!important;overflow:hidden!important;background:#fffdf8!important;box-sizing:border-box!important}
+#lecon-1-3 .phrase-table-head,#lecon-1-3 .phrase-table-row{display:grid!important;grid-template-columns:minmax(145px,28%) minmax(0,1fr)!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#lecon-1-3 .phrase-table-head{background:#203d31!important;color:#fffdf8!important;font-size:.82rem!important;font-weight:700!important;letter-spacing:.035em!important}
+#lecon-1-3 .phrase-table-head>span{display:block!important;padding:12px 15px!important;min-width:0!important}
+#lecon-1-3 .phrase-table-row{border-top:1px solid #e6e0d5!important}
+#lecon-1-3 .phrase-table-row:nth-child(odd){background:#f7f4ed!important}
+#lecon-1-3 .phrase-category{display:flex!important;align-items:flex-start!important;padding:15px!important;min-width:0!important;box-sizing:border-box!important;color:#203d31!important;font-size:.9rem!important;line-height:1.45!important;font-weight:700!important;border-right:1px solid #e6e0d5!important;overflow-wrap:anywhere!important}
+#lecon-1-3 .phrase-table-items{display:flex!important;flex-wrap:wrap!important;align-content:flex-start!important;align-items:flex-start!important;gap:8px!important;padding:13px 14px!important;min-width:0!important;box-sizing:border-box!important}
+#lecon-1-3 .phrase-item{display:inline-flex!important;align-items:center!important;max-width:100%!important;margin:0!important;padding:6px 10px!important;box-sizing:border-box!important;border:1px solid #e1dbcf!important;border-radius:7px!important;background:#fff!important;color:#263a31!important;font-size:.84rem!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#lecon-1-4 .question-word-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:20px 0 26px!important;box-sizing:border-box!important}
+#lecon-1-4 .question-word-card{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:7px!important;min-width:0!important;min-height:104px!important;padding:15px!important;box-sizing:border-box!important;background:#f2eee4!important;border:1px solid #ded7c9!important;border-radius:11px!important}
+#lecon-1-4 .question-word-card>strong{display:block!important;margin:0!important;color:#203d31!important;font-size:1rem!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+#lecon-1-4 .question-word-card>span{display:block!important;margin:0!important;color:#77766c!important;font-size:.84rem!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+@media(max-width:620px){
+#lecon-1-3 .phrase-table-head{display:none!important}
+#lecon-1-3 .phrase-table-row{display:block!important;padding:12px 13px!important}
+#lecon-1-3 .phrase-category{display:block!important;padding:0 0 9px!important;border:0!important;font-size:.88rem!important}
+#lecon-1-3 .phrase-table-items{padding:0!important;gap:7px!important}
+#lecon-1-3 .phrase-item{font-size:.81rem!important;padding:6px 9px!important}
+#lecon-1-4 .question-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+#lecon-1-4 .question-word-card{min-height:94px!important;padding:12px!important}
+}
