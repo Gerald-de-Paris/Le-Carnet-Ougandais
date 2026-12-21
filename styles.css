@@ -1415,3 +1415,35 @@ html body main section#apropos.section--about .about-content .eyebrow {
   #lecon-1-4 .question-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
   #lecon-1-4 .question-word-grid>article{min-height:100px!important;padding:12px!important}
 }
+
+
+/* Track 1.3 and 1.4 — clear, structured reference tables */
+#lecon-1-3 .phrase-table-wrap{width:100%;overflow-x:auto;margin:18px 0 24px!important;-webkit-overflow-scrolling:touch}
+#lecon-1-3 .phrase-reference-table{display:table!important;width:100%!important;min-width:0!important;border-collapse:separate!important;border-spacing:0!important;table-layout:fixed!important;margin:0!important;background:#fffdf8!important;border:1px solid rgba(32,61,49,.16)!important;border-radius:12px!important;overflow:hidden!important}
+#lecon-1-3 .phrase-reference-table thead{display:table-header-group!important}
+#lecon-1-3 .phrase-reference-table tbody{display:table-row-group!important}
+#lecon-1-3 .phrase-reference-table tr{display:table-row!important}
+#lecon-1-3 .phrase-reference-table th,#lecon-1-3 .phrase-reference-table td{display:table-cell!important;vertical-align:top!important;padding:13px 14px!important;border-bottom:1px solid rgba(32,61,49,.11)!important;text-align:left!important;white-space:normal!important}
+#lecon-1-3 .phrase-reference-table thead th{background:#203d31!important;color:#fffdf8!important;font-size:.8rem!important;letter-spacing:.04em!important}
+#lecon-1-3 .phrase-reference-table tbody th{width:29%!important;background:#f2eee4!important;color:#203d31!important;font-size:.88rem!important;font-weight:700!important;line-height:1.4!important}
+#lecon-1-3 .phrase-reference-table tbody td{background:#fffdf8!important}
+#lecon-1-3 .phrase-table-items{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important}
+#lecon-1-3 .phrase-table-items>span{display:inline-block!important;padding:5px 9px!important;margin:0!important;border:1px solid rgba(32,61,49,.12)!important;border-radius:6px!important;background:#f6f3ec!important;color:#263a31!important;font-size:.82rem!important;line-height:1.4!important;white-space:normal!important}
+#lecon-1-3 .phrase-reference-table tr:last-child th,#lecon-1-3 .phrase-reference-table tr:last-child td{border-bottom:0!important}
+#lecon-1-4 .question-table-wrap{width:100%!important;overflow-x:auto!important;margin:18px 0 24px!important}
+#lecon-1-4 .question-reference-table{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:9px!important;margin:0!important}
+#lecon-1-4 .question-reference-table tr{display:table-row!important}
+#lecon-1-4 .question-reference-table td{display:table-cell!important;vertical-align:middle!important;width:25%!important;min-height:110px!important;height:112px!important;padding:13px 11px!important;background:#f2eee4!important;border:1px solid rgba(32,61,49,.13)!important;border-radius:10px!important;text-align:left!important;white-space:normal!important}
+#lecon-1-4 .question-reference-table td .question-index{display:block!important;margin-bottom:8px!important;color:#a7833e!important;font-size:.68rem!important;font-weight:700!important;letter-spacing:.08em!important}
+#lecon-1-4 .question-reference-table td strong{display:block!important;margin-bottom:5px!important;color:#203d31!important;font-size:.98rem!important;line-height:1.35!important}
+#lecon-1-4 .question-reference-table td>span:last-child{display:block!important;color:var(--ink-soft)!important;font-size:.82rem!important;line-height:1.4!important}
+@media(max-width:600px){
+ #lecon-1-3 .phrase-reference-table tbody th{width:31%!important;padding:11px 9px!important;font-size:.8rem!important}
+ #lecon-1-3 .phrase-reference-table tbody td{padding:10px 9px!important}
+ #lecon-1-3 .phrase-table-items{gap:6px!important}
+ #lecon-1-3 .phrase-table-items>span{font-size:.77rem!important;padding:5px 7px!important}
+ #lecon-1-4 .question-reference-table{border-spacing:5px!important}
+ #lecon-1-4 .question-reference-table td{height:100px!important;padding:10px 8px!important}
+ #lecon-1-4 .question-reference-table td strong{font-size:.86rem!important}
+ #lecon-1-4 .question-reference-table td>span:last-child{font-size:.74rem!important}
+}
