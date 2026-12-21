@@ -1472,3 +1472,9 @@ html body main section#apropos.section--about .about-content .eyebrow {
 #lecon-1-4 .question-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
 #lecon-1-4 .question-word-card{min-height:94px!important;padding:12px!important}
 }
+
+
+/* Text-level separators: remain visible even if layout styles are delayed */
+#lecon-1-3 .phrase-separator{display:inline!important;padding:0 3px!important;color:#a7833e!important;font-weight:700!important;white-space:pre!important}
+#lecon-1-3 .phrase-table-items{line-height:2.05!important}
+#lecon-1-3 .phrase-item{margin-right:2px!important}
