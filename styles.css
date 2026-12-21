@@ -1330,3 +1330,13 @@ html body main section#apropos.section--about .about-content .section-title {
 html body main section#apropos.section--about .about-content .eyebrow {
   color: #edcf8d !important;
 }
+
+/* Foundation Track 1 — reference cards and responsive tables */
+.vowel-letter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.vowel-letter-grid>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:15px 6px;background:#f1ece2;border:1px solid rgba(23,37,31,.09);border-radius:8px}
+.vowel-letter-grid strong{font-family:var(--display);font-size:2rem;color:#203d31}.vowel-letter-grid span{font-size:.8rem;color:var(--ink-soft);text-align:center}
+.accent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.accent-card{display:flex;flex-direction:column;gap:5px;padding:17px;background:#f1ece2;border:1px solid rgba(23,37,31,.08);border-radius:8px;min-width:0}
+.accent-card>strong{font-family:var(--display);font-size:2.25rem;line-height:1;color:#203d31}.accent-card>b{font-size:.9rem;color:#203d31}.accent-card>span{font-size:.9rem;line-height:1.5}.accent-card>small{font-size:.8rem;line-height:1.5;color:var(--ink-soft)}.accent-card:last-child{grid-column:1/-1}
+.reference-table-wrap{width:100%;overflow-x:auto;margin:16px 0 24px;border-radius:8px;-webkit-overflow-scrolling:touch}.reference-table-wrap .conj-table{min-width:360px;margin:0}
+@media(max-width:600px){.vowel-letter-grid{gap:6px}.vowel-letter-grid>div{padding:12px 3px}.vowel-letter-grid strong{font-size:1.6rem}.vowel-letter-grid span{font-size:.7rem}.accent-grid{grid-template-columns:1fr}.accent-card:last-child{grid-column:auto}}
