@@ -1340,3 +1340,19 @@ html body main section#apropos.section--about .about-content .eyebrow {
 .accent-card>strong{font-family:var(--display);font-size:2.25rem;line-height:1;color:#203d31}.accent-card>b{font-size:.9rem;color:#203d31}.accent-card>span{font-size:.9rem;line-height:1.5}.accent-card>small{font-size:.8rem;line-height:1.5;color:var(--ink-soft)}.accent-card:last-child{grid-column:1/-1}
 .reference-table-wrap{width:100%;overflow-x:auto;margin:16px 0 24px;border-radius:8px;-webkit-overflow-scrolling:touch}.reference-table-wrap .conj-table{min-width:360px;margin:0}
 @media(max-width:600px){.vowel-letter-grid{gap:6px}.vowel-letter-grid>div{padding:12px 3px}.vowel-letter-grid strong{font-size:1.6rem}.vowel-letter-grid span{font-size:.7rem}.accent-grid{grid-template-columns:1fr}.accent-card:last-child{grid-column:auto}}
+
+
+/* Fine layout correction for Foundation 1.2 accents and 1.4 question words */
+.accent-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:14px!important;margin:20px 0 24px!important}
+.accent-grid .accent-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:9px!important;min-width:0!important;width:100%!important;padding:18px 20px!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.accent-grid .accent-card>strong{display:block!important;position:static!important;margin:0 0 2px!important;font-size:2.35rem!important;line-height:1.15!important}
+.accent-grid .accent-card>b{display:block!important;position:static!important;margin:0!important;font-size:1rem!important;line-height:1.4!important}
+.accent-grid .accent-card>span{display:block!important;position:static!important;margin:0!important;font-size:.95rem!important;line-height:1.55!important}
+.accent-grid .accent-card>small{display:block!important;position:static!important;margin:0!important;font-size:.82rem!important;line-height:1.55!important;white-space:normal!important}
+.accent-grid .accent-card:last-child{grid-column:1/-1!important}
+.question-word-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:18px 0 24px!important}
+.question-word-grid>section{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:7px!important;min-width:0!important;padding:17px 16px!important;box-sizing:border-box!important;background:#f1ece2!important;border:1px solid rgba(23,37,31,.08)!important;border-radius:8px!important}
+.question-word-grid>section h4{display:block!important;margin:0!important;font-size:1.02rem!important;line-height:1.4!important;color:#203d31!important}
+.question-word-grid>section p{display:block!important;margin:0!important;font-size:.88rem!important;line-height:1.45!important;color:var(--ink-soft)!important}
+@media(max-width:760px){.question-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:430px){.accent-grid{grid-template-columns:1fr!important}.accent-grid .accent-card:last-child{grid-column:auto!important}.question-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.question-word-grid>section{padding:13px 12px!important}}
